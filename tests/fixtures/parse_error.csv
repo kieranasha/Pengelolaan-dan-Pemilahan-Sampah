@@ -1,0 +1,3 @@
+id,jenis_sampah,kontaminasi_persen,karakteristik_material,tingkat_bahaya,potensi_daur_ulang_persen,volume_kg_per_hari,data_origin,seed
+F001,ORGANIK,10.00,MUDAH_TERURAI,0,50.00,100.00,SYNTHETIC,42
+F002,ORGANIK,10.00

@@ -1,0 +1,185 @@
+$ make clean
+rm -f app test_linked_list test_linked_list_asan
+
+$ make build
+g++ -std=c++17 -Wall -Wextra -pedantic -Isrc src/main.cpp src/model.cpp src/validation.cpp src/linked_list.cpp src/csv_loader.cpp -o app
+
+$ make test
+g++ -std=c++17 -Wall -Wextra -pedantic -Isrc tests/test_linked_list.cpp src/model.cpp src/validation.cpp src/linked_list.cpp src/csv_loader.cpp -o test_linked_list
+./test_linked_list
+PASS kosong: empty true
+PASS kosong: count 0
+PASS kosong: head null
+PASS kosong: find null
+PASS kosong: update gagal
+PASS kosong: delete gagal
+PASS satu: append berhasil
+PASS satu: count 1
+PASS satu: empty false
+PASS satu: find A
+PASS satu: next null
+PASS satu: contains A
+PASS satu: tidak contains B
+PASS banyak: append A
+PASS banyak: append B
+PASS banyak: append C
+PASS banyak: count 3
+PASS banyak: urutan A-B-C
+PASS banyak: head A
+PASS banyak: head->next B
+PASS duplikat: append ditolak
+PASS duplikat: pesan error
+PASS duplikat: count tetap 3
+PASS ubah: A berhasil
+PASS ubah: data A berubah
+PASS ubah: ID tidak ditemukan ditolak
+PASS ubah: pesan tidak ditemukan
+PASS ubah: ID duplikat ditolak
+PASS ubah: pesan duplikat
+PASS ubah: A tetap ada setelah duplikat
+PASS ubah: ID kosong ditolak
+PASS ubah: pesan ID kosong
+PASS hapus: head A
+PASS hapus: count 2 setelah head
+PASS hapus: head menjadi B
+PASS hapus: A hilang
+PASS hapus: tengah B
+PASS hapus: count 1 setelah tengah
+PASS hapus: head menjadi C
+PASS hapus: tail C
+PASS hapus: list kosong setelah tail
+PASS hapus: C sudah tidak ada
+PASS clear: list kosong
+PASS move: sumber kosong
+PASS move: tujuan berisi data
+PASS move assignment: sumber kosong
+PASS move assignment: data lama diganti
+PASS swap: kiri berisi R
+PASS swap: kanan berisi L
+PASS validasi: record valid
+PASS validasi: nilai kontaminasi tersimpan
+PASS validasi: data kosong menjadi DATA_INCOMPLETE
+PASS validasi: data kosong bukan 0
+PASS validasi: di luar rentang menjadi INVALID
+PASS validasi: nilai invalid tetap terlihat
+PASS validasi: kategori tak dikenal INVALID
+PASS validasi: gagal parse tidak storable
+PASS validasi: ID kosong tidak storable
+PASS dataset: load berhasil
+PASS dataset: recordsLoaded 30
+PASS dataset: count 30
+PASS dataset: head K03-001
+PASS dataset: semua status VALID
+PASS dataset: K03-002 dapat ditemukan
+PASS dataset: ID tidak ada mengembalikan null
+PASS parse error: load gagal
+PASS parse error: nomor baris 3
+PASS parse error: pesan memuat baris 3
+PASS parse error: data lama utuh
+PASS duplikat file: load gagal
+PASS duplikat file: baris 3
+PASS duplikat file: data lama utuh
+PASS strict non-valid: load gagal
+PASS strict non-valid: baris 2
+PASS strict non-valid: data lama utuh
+PASS lenient: load berhasil
+PASS lenient: count 2
+PASS lenient: F101 INVALID
+PASS lenient: F102 DATA_INCOMPLETE
+PASS file tidak ada: load gagal
+PASS file tidak ada: pesan error
+PASS jumlah salah: load gagal
+PASS jumlah salah: pesan error
+PASS jumlah salah: target tetap kosong
+
+Ringkasan: 84 pemeriksaan, 0 gagal
+
+$ make test-asan
+g++ -std=c++17 -Wall -Wextra -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc tests/test_linked_list.cpp src/model.cpp src/validation.cpp src/linked_list.cpp src/csv_loader.cpp -o test_linked_list_asan
+./test_linked_list_asan
+PASS kosong: empty true
+PASS kosong: count 0
+PASS kosong: head null
+PASS kosong: find null
+PASS kosong: update gagal
+PASS kosong: delete gagal
+PASS satu: append berhasil
+PASS satu: count 1
+PASS satu: empty false
+PASS satu: find A
+PASS satu: next null
+PASS satu: contains A
+PASS satu: tidak contains B
+PASS banyak: append A
+PASS banyak: append B
+PASS banyak: append C
+PASS banyak: count 3
+PASS banyak: urutan A-B-C
+PASS banyak: head A
+PASS banyak: head->next B
+PASS duplikat: append ditolak
+PASS duplikat: pesan error
+PASS duplikat: count tetap 3
+PASS ubah: A berhasil
+PASS ubah: data A berubah
+PASS ubah: ID tidak ditemukan ditolak
+PASS ubah: pesan tidak ditemukan
+PASS ubah: ID duplikat ditolak
+PASS ubah: pesan duplikat
+PASS ubah: A tetap ada setelah duplikat
+PASS ubah: ID kosong ditolak
+PASS ubah: pesan ID kosong
+PASS hapus: head A
+PASS hapus: count 2 setelah head
+PASS hapus: head menjadi B
+PASS hapus: A hilang
+PASS hapus: tengah B
+PASS hapus: count 1 setelah tengah
+PASS hapus: head menjadi C
+PASS hapus: tail C
+PASS hapus: list kosong setelah tail
+PASS hapus: C sudah tidak ada
+PASS clear: list kosong
+PASS move: sumber kosong
+PASS move: tujuan berisi data
+PASS move assignment: sumber kosong
+PASS move assignment: data lama diganti
+PASS swap: kiri berisi R
+PASS swap: kanan berisi L
+PASS validasi: record valid
+PASS validasi: nilai kontaminasi tersimpan
+PASS validasi: data kosong menjadi DATA_INCOMPLETE
+PASS validasi: data kosong bukan 0
+PASS validasi: di luar rentang menjadi INVALID
+PASS validasi: nilai invalid tetap terlihat
+PASS validasi: kategori tak dikenal INVALID
+PASS validasi: gagal parse tidak storable
+PASS validasi: ID kosong tidak storable
+PASS dataset: load berhasil
+PASS dataset: recordsLoaded 30
+PASS dataset: count 30
+PASS dataset: head K03-001
+PASS dataset: semua status VALID
+PASS dataset: K03-002 dapat ditemukan
+PASS dataset: ID tidak ada mengembalikan null
+PASS parse error: load gagal
+PASS parse error: nomor baris 3
+PASS parse error: pesan memuat baris 3
+PASS parse error: data lama utuh
+PASS duplikat file: load gagal
+PASS duplikat file: baris 3
+PASS duplikat file: data lama utuh
+PASS strict non-valid: load gagal
+PASS strict non-valid: baris 2
+PASS strict non-valid: data lama utuh
+PASS lenient: load berhasil
+PASS lenient: count 2
+PASS lenient: F101 INVALID
+PASS lenient: F102 DATA_INCOMPLETE
+PASS file tidak ada: load gagal
+PASS file tidak ada: pesan error
+PASS jumlah salah: load gagal
+PASS jumlah salah: pesan error
+PASS jumlah salah: target tetap kosong
+
+Ringkasan: 84 pemeriksaan, 0 gagal

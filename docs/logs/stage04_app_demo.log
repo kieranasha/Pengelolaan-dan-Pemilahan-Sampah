@@ -1,0 +1,163 @@
+Dataset dimuat: 30 record.
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 04 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Cari record berdasarkan ID
+6. Muat ulang dataset CSV
+7. Jumlah record
+8. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Jumlah record: 30
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 04 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Cari record berdasarkan ID
+6. Muat ulang dataset CSV
+7. Jumlah record
+8. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: ID: Jenis sampah (ORGANIK/ANORGANIK_DAUR_ULANG/RESIDU/B3): Kontaminasi persen (0-100, kosongkan jika tidak diketahui): Karakteristik material (MUDAH_TERURAI/SULIT_TERURAI/DAPAT_DIDAUR_ULANG/RESIDU/BERBAHAYA): Tingkat bahaya (0-4, kosongkan jika tidak diketahui): Potensi daur ulang persen (0-100, kosongkan jika tidak diketahui): Volume kg per hari (1-500, kosongkan jika tidak diketahui): Record ditambahkan. Status: VALID
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 04 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Cari record berdasarkan ID
+6. Muat ulang dataset CSV
+7. Jumlah record
+8. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Peta pointer (debug): head=0x5a5972821f60 count=31
+node=0x5a5972821f60 next=0x5a59728220e0 id=K03-001
+node=0x5a59728220e0 next=0x5a5972822240 id=K03-002
+node=0x5a5972822240 next=0x5a5972822360 id=K03-003
+node=0x5a5972822360 next=0x5a5972822480 id=K03-004
+node=0x5a5972822480 next=0x5a59728225a0 id=K03-005
+node=0x5a59728225a0 next=0x5a59728226c0 id=K03-006
+node=0x5a59728226c0 next=0x5a59728227e0 id=K03-007
+node=0x5a59728227e0 next=0x5a5972822900 id=K03-008
+node=0x5a5972822900 next=0x5a5972822a20 id=K03-009
+node=0x5a5972822a20 next=0x5a5972822b70 id=K03-010
+node=0x5a5972822b70 next=0x5a5972822cf0 id=K03-011
+node=0x5a5972822cf0 next=0x5a5972822e70 id=K03-012
+node=0x5a5972822e70 next=0x5a5972822f90 id=K03-013
+node=0x5a5972822f90 next=0x5a59728230b0 id=K03-014
+node=0x5a59728230b0 next=0x5a59728231d0 id=K03-015
+node=0x5a59728231d0 next=0x5a59728232f0 id=K03-016
+node=0x5a59728232f0 next=0x5a5972823410 id=K03-017
+node=0x5a5972823410 next=0x5a5972823530 id=K03-018
+node=0x5a5972823530 next=0x5a5972823650 id=K03-019
+node=0x5a5972823650 next=0x5a5972823770 id=K03-020
+node=0x5a5972823770 next=0x5a5972823890 id=K03-021
+node=0x5a5972823890 next=0x5a59728239e0 id=K03-022
+node=0x5a59728239e0 next=0x5a5972823b60 id=K03-023
+node=0x5a5972823b60 next=0x5a5972823ce0 id=K03-024
+node=0x5a5972823ce0 next=0x5a5972823e00 id=K03-025
+node=0x5a5972823e00 next=0x5a5972823f20 id=K03-026
+node=0x5a5972823f20 next=0x5a5972824040 id=K03-027
+node=0x5a5972824040 next=0x5a5972824160 id=K03-028
+node=0x5a5972824160 next=0x5a5972824280 id=K03-029
+node=0x5a5972824280 next=0x5a59728205e0 id=K03-030
+node=0x5a59728205e0 next=0 id=TEST-1
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 04 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Cari record berdasarkan ID
+6. Muat ulang dataset CSV
+7. Jumlah record
+8. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: ID yang dicari: ID                    : TEST-1
+Jenis sampah          : ORGANIK
+Kontaminasi (%)       : 10.50
+Karakteristik material: MUDAH_TERURAI
+Tingkat bahaya        : 1
+Potensi daur ulang (%) : 70.00
+Volume (kg/hari)      : 25.00
+Status                : VALID
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 04 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Cari record berdasarkan ID
+6. Muat ulang dataset CSV
+7. Jumlah record
+8. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: ID yang diubah: Data saat ini:
+ID                    : TEST-1
+Jenis sampah          : ORGANIK
+Kontaminasi (%)       : 10.50
+Karakteristik material: MUDAH_TERURAI
+Tingkat bahaya        : 1
+Potensi daur ulang (%) : 70.00
+Volume (kg/hari)      : 25.00
+Status                : VALID
+ID: Jenis sampah (ORGANIK/ANORGANIK_DAUR_ULANG/RESIDU/B3): Kontaminasi persen (0-100, kosongkan jika tidak diketahui): Karakteristik material (MUDAH_TERURAI/SULIT_TERURAI/DAPAT_DIDAUR_ULANG/RESIDU/BERBAHAYA): Tingkat bahaya (0-4, kosongkan jika tidak diketahui): Potensi daur ulang persen (0-100, kosongkan jika tidak diketahui): Volume kg per hari (1-500, kosongkan jika tidak diketahui): Record diperbarui. Status: VALID
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 04 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Cari record berdasarkan ID
+6. Muat ulang dataset CSV
+7. Jumlah record
+8. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: ID yang dicari: ID                    : TEST-1
+Jenis sampah          : ANORGANIK_DAUR_ULANG
+Kontaminasi (%)       : 0.00
+Karakteristik material: DAPAT_DIDAUR_ULANG
+Tingkat bahaya        : 0
+Potensi daur ulang (%) : 90.00
+Volume (kg/hari)      : 10.00
+Status                : VALID
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 04 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Cari record berdasarkan ID
+6. Muat ulang dataset CSV
+7. Jumlah record
+8. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: ID yang dihapus: Record dihapus: TEST-1
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 04 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Cari record berdasarkan ID
+6. Muat ulang dataset CSV
+7. Jumlah record
+8. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Jumlah record: 30
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 04 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Cari record berdasarkan ID
+6. Muat ulang dataset CSV
+7. Jumlah record
+8. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Keluar.

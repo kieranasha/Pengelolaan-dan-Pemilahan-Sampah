@@ -1,0 +1,221 @@
+Gagal memuat dataset: tidak dapat membuka file: data/dataset_synthetic.csv
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: 
+Keluar.
+Gagal memuat dataset: tidak dapat membuka file: data/dataset_synthetic.csv
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Daftar kosong.
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Skor akhir (S) dihitung: 0 dari 0 record VALID.
+M1 terhitung: 0/0; M2 terhitung: 0/0.
+Hanya record VALID dengan M1 dan M2 lengkap yang mendapat S = 0.50*M1 + 0.50*M2.
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Menghitung ulang M1, M2, dan S sebelum ranking...
+Skor akhir (S) dihitung: 0 dari 0 record VALID.
+M1 terhitung: 0/0; M2 terhitung: 0/0.
+Call trace runtime:
+[CALL] showRanking
+[CALL]   buildRanking
+[CALL]     selectionSortByPriority
+[RETURN]     selectionSortByPriority
+[RETURN]   buildRanking
+Tidak ada record VALID dengan skor akhir untuk ranking.
+[RETURN] showRanking
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: ID yang dicari: ID tidak ditemukan: X
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Jenis sampah yang dicari: Jenis sampah tidak ditemukan: X
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Jumlah record: 0
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Daftar kosong.
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Riwayat aktivitas (Stack LIFO) diimplementasikan pada tahap 09; belum ada perubahan data.
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Simpan dataset diimplementasikan pada tahap 09; belum ada file yang ditulis.
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: ID: Jenis sampah (ORGANIK/ANORGANIK_DAUR_ULANG/RESIDU/B3): 
+Input berakhir.
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: 
+Keluar.

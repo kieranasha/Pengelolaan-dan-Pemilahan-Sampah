@@ -1,0 +1,110 @@
+Dataset dimuat: 30 record.
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 05 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Cari record berdasarkan ID (Linear Search)
+6. Muat ulang dataset CSV
+7. Jumlah record
+8. Tampilkan peta pointer (debug)
+9. Urutkan dan tampilkan ranking (debug + call trace)
+10. Cari record berdasarkan jenis sampah (Linear Search)
+0. Keluar
+Pilih menu: Ranking memakai skor saat ini; M1/M2 dihitung pada tahap berikutnya.
+Call trace runtime:
+[CALL] showRanking
+[CALL]   buildRanking
+[CALL]     selectionSortByPriority
+[RETURN]     selectionSortByPriority
+[RETURN]   buildRanking
+Ranking berdasarkan skor saat ini (30 record VALID):
+1. K03-001 | S=0.00 | M1=0.00 | M2=0.00
+2. K03-002 | S=0.00 | M1=0.00 | M2=0.00
+3. K03-003 | S=0.00 | M1=0.00 | M2=0.00
+4. K03-004 | S=0.00 | M1=0.00 | M2=0.00
+5. K03-005 | S=0.00 | M1=0.00 | M2=0.00
+6. K03-006 | S=0.00 | M1=0.00 | M2=0.00
+7. K03-007 | S=0.00 | M1=0.00 | M2=0.00
+8. K03-008 | S=0.00 | M1=0.00 | M2=0.00
+9. K03-009 | S=0.00 | M1=0.00 | M2=0.00
+10. K03-010 | S=0.00 | M1=0.00 | M2=0.00
+11. K03-011 | S=0.00 | M1=0.00 | M2=0.00
+12. K03-012 | S=0.00 | M1=0.00 | M2=0.00
+13. K03-013 | S=0.00 | M1=0.00 | M2=0.00
+14. K03-014 | S=0.00 | M1=0.00 | M2=0.00
+15. K03-015 | S=0.00 | M1=0.00 | M2=0.00
+16. K03-016 | S=0.00 | M1=0.00 | M2=0.00
+17. K03-017 | S=0.00 | M1=0.00 | M2=0.00
+18. K03-018 | S=0.00 | M1=0.00 | M2=0.00
+19. K03-019 | S=0.00 | M1=0.00 | M2=0.00
+20. K03-020 | S=0.00 | M1=0.00 | M2=0.00
+21. K03-021 | S=0.00 | M1=0.00 | M2=0.00
+22. K03-022 | S=0.00 | M1=0.00 | M2=0.00
+23. K03-023 | S=0.00 | M1=0.00 | M2=0.00
+24. K03-024 | S=0.00 | M1=0.00 | M2=0.00
+25. K03-025 | S=0.00 | M1=0.00 | M2=0.00
+26. K03-026 | S=0.00 | M1=0.00 | M2=0.00
+27. K03-027 | S=0.00 | M1=0.00 | M2=0.00
+28. K03-028 | S=0.00 | M1=0.00 | M2=0.00
+29. K03-029 | S=0.00 | M1=0.00 | M2=0.00
+30. K03-030 | S=0.00 | M1=0.00 | M2=0.00
+[RETURN] showRanking
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 05 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Cari record berdasarkan ID (Linear Search)
+6. Muat ulang dataset CSV
+7. Jumlah record
+8. Tampilkan peta pointer (debug)
+9. Urutkan dan tampilkan ranking (debug + call trace)
+10. Cari record berdasarkan jenis sampah (Linear Search)
+0. Keluar
+Pilih menu: Jenis sampah yang dicari: Record pertama dengan jenis ORGANIK:
+ID                    : K03-002
+Jenis sampah          : ORGANIK
+Kontaminasi (%)       : 0.00
+Karakteristik material: MUDAH_TERURAI
+Tingkat bahaya        : 0
+Potensi daur ulang (%) : 100.00
+Volume (kg/hari)      : 5.00
+Status                : VALID
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 05 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Cari record berdasarkan ID (Linear Search)
+6. Muat ulang dataset CSV
+7. Jumlah record
+8. Tampilkan peta pointer (debug)
+9. Urutkan dan tampilkan ranking (debug + call trace)
+10. Cari record berdasarkan jenis sampah (Linear Search)
+0. Keluar
+Pilih menu: ID yang dicari: ID                    : K03-002
+Jenis sampah          : ORGANIK
+Kontaminasi (%)       : 0.00
+Karakteristik material: MUDAH_TERURAI
+Tingkat bahaya        : 0
+Potensi daur ulang (%) : 100.00
+Volume (kg/hari)      : 5.00
+Status                : VALID
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 05 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Cari record berdasarkan ID (Linear Search)
+6. Muat ulang dataset CSV
+7. Jumlah record
+8. Tampilkan peta pointer (debug)
+9. Urutkan dan tampilkan ranking (debug + call trace)
+10. Cari record berdasarkan jenis sampah (Linear Search)
+0. Keluar
+Pilih menu: Keluar.

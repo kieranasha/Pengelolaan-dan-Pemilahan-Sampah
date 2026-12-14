@@ -1,0 +1,75 @@
+# Log Tahap 03 — Generator Dataset Sintetis
+
+Tanggal: 2026-12-14
+Lingkungan: GitHub Codespaces, `g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0`
+
+## Build
+
+Perintah:
+
+```bash
+g++ -std=c++17 -Wall -Wextra -pedantic tools/generate_data.cpp -o generate_data
+```
+
+Hasil: exit 0, tanpa peringatan compiler. Status: **PASS**.
+
+## Pembangkitan
+
+Perintah:
+
+```bash
+./generate_data
+```
+
+Keluaran:
+
+```text
+dataset=data/dataset_synthetic.csv records=30 seed=42 data_origin=SYNTHETIC
+```
+
+Status: **PASS**.
+
+## Pemeriksaan jumlah dan integritas
+
+Perintah ringkas:
+
+```bash
+wc -l data/dataset_synthetic.csv
+awk -F, 'NR==1{next} { ... validasi ... }' data/dataset_synthetic.csv
+```
+
+Keluaran ringkas:
+
+```text
+31 data/dataset_synthetic.csv
+rows=30 unique_ids=30 bad_fields=0 bad_id=0 duplicate=0 bad_jenis=0 bad_karakteristik=0 bad_bahaya=0 bad_kontaminasi=0 bad_potensi=0 bad_volume=0 bad_origin=0 bad_seed=0
+kontaminasi=[0.00,100.00] bahaya=[0,4] potensi=[0.00,100.00] volume=[1.00,500.00]
+jenis B3=5
+jenis RESIDU=8
+jenis ANORGANIK_DAUR_ULANG=8
+jenis ORGANIK=9
+karakteristik BERBAHAYA=5
+karakteristik RESIDU=11
+karakteristik MUDAH_TERURAI=8
+karakteristik DAPAT_DIDAUR_ULANG=6
+```
+
+Interpretasi: 31 baris = 1 header + 30 data. Semua field, ID, kategori, rentang, metadata, dan
+variasi indikator lolos. Status: **PASS**.
+
+## Reproduksibilitas seed 42
+
+Perintah: bangkitkan dua kali, bandingkan SHA-256.
+
+```text
+run1=68b40427670b801c31807bffc068d4fe5dda748cf826ff687f07d3aa9a95503d
+run2=68b40427670b801c31807bffc068d4fe5dda748cf826ff687f07d3aa9a95503d
+reproducible=PASS
+```
+
+Status: **PASS**.
+
+## Catatan
+
+- Dataset lengkap tidak dicetak ke log atau percakapan.
+- Belum ada perubahan git commit/push.

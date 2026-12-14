@@ -1,0 +1,776 @@
+Dataset dimuat: 30 record.
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Masukan tidak valid.
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Masukan tidak valid.
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Masukan tidak valid.
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Menu tidak tersedia.
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Jumlah record: 30
+
+[1]
+ID                    : K03-001
+Jenis sampah          : ANORGANIK_DAUR_ULANG
+Kontaminasi (%)       : 2.00
+Karakteristik material: DAPAT_DIDAUR_ULANG
+Tingkat bahaya        : 0
+Potensi daur ulang (%) : 95.00
+Volume (kg/hari)      : 15.00
+Status                : VALID
+Skor akhir (S)        : NA
+
+[2]
+ID                    : K03-002
+Jenis sampah          : ORGANIK
+Kontaminasi (%)       : 0.00
+Karakteristik material: MUDAH_TERURAI
+Tingkat bahaya        : 0
+Potensi daur ulang (%) : 100.00
+Volume (kg/hari)      : 5.00
+Status                : VALID
+Skor akhir (S)        : NA
+
+[3]
+ID                    : K03-003
+Jenis sampah          : RESIDU
+Kontaminasi (%)       : 100.00
+Karakteristik material: RESIDU
+Tingkat bahaya        : 2
+Potensi daur ulang (%) : 0.00
+Volume (kg/hari)      : 500.00
+Status                : VALID
+Skor akhir (S)        : NA
+
+[4]
+ID                    : K03-004
+Jenis sampah          : B3
+Kontaminasi (%)       : 70.00
+Karakteristik material: BERBAHAYA
+Tingkat bahaya        : 4
+Potensi daur ulang (%) : 0.00
+Volume (kg/hari)      : 1.00
+Status                : VALID
+Skor akhir (S)        : NA
+
+[5]
+ID                    : K03-005
+Jenis sampah          : ORGANIK
+Kontaminasi (%)       : 32.38
+Karakteristik material: MUDAH_TERURAI
+Tingkat bahaya        : 0
+Potensi daur ulang (%) : 67.43
+Volume (kg/hari)      : 136.90
+Status                : VALID
+Skor akhir (S)        : NA
+
+[6]
+ID                    : K03-006
+Jenis sampah          : B3
+Kontaminasi (%)       : 46.16
+Karakteristik material: BERBAHAYA
+Tingkat bahaya        : 4
+Potensi daur ulang (%) : 4.97
+Volume (kg/hari)      : 13.32
+Status                : VALID
+Skor akhir (S)        : NA
+
+[7]
+ID                    : K03-007
+Jenis sampah          : B3
+Kontaminasi (%)       : 51.99
+Karakteristik material: BERBAHAYA
+Tingkat bahaya        : 4
+Potensi daur ulang (%) : 5.43
+Volume (kg/hari)      : 22.71
+Status                : VALID
+Skor akhir (S)        : NA
+
+[8]
+ID                    : K03-008
+Jenis sampah          : ANORGANIK_DAUR_ULANG
+Kontaminasi (%)       : 12.99
+Karakteristik material: RESIDU
+Tingkat bahaya        : 0
+Potensi daur ulang (%) : 80.76
+Volume (kg/hari)      : 144.30
+Status                : VALID
+Skor akhir (S)        : NA
+
+[9]
+ID                    : K03-009
+Jenis sampah          : RESIDU
+Kontaminasi (%)       : 67.14
+Karakteristik material: RESIDU
+Tingkat bahaya        : 1
+Potensi daur ulang (%) : 3.46
+Volume (kg/hari)      : 44.12
+Status                : VALID
+Skor akhir (S)        : NA
+
+[10]
+ID                    : K03-010
+Jenis sampah          : ORGANIK
+Kontaminasi (%)       : 26.50
+Karakteristik material: MUDAH_TERURAI
+Tingkat bahaya        : 1
+Potensi daur ulang (%) : 59.10
+Volume (kg/hari)      : 107.52
+Status                : VALID
+Skor akhir (S)        : NA
+
+[11]
+ID                    : K03-011
+Jenis sampah          : ANORGANIK_DAUR_ULANG
+Kontaminasi (%)       : 9.26
+Karakteristik material: DAPAT_DIDAUR_ULANG
+Tingkat bahaya        : 1
+Potensi daur ulang (%) : 93.36
+Volume (kg/hari)      : 92.62
+Status                : VALID
+Skor akhir (S)        : NA
+
+[12]
+ID                    : K03-012
+Jenis sampah          : ANORGANIK_DAUR_ULANG
+Kontaminasi (%)       : 13.37
+Karakteristik material: DAPAT_DIDAUR_ULANG
+Tingkat bahaya        : 1
+Potensi daur ulang (%) : 91.60
+Volume (kg/hari)      : 68.54
+Status                : VALID
+Skor akhir (S)        : NA
+
+[13]
+ID                    : K03-013
+Jenis sampah          : RESIDU
+Kontaminasi (%)       : 63.29
+Karakteristik material: RESIDU
+Tingkat bahaya        : 1
+Potensi daur ulang (%) : 0.55
+Volume (kg/hari)      : 63.93
+Status                : VALID
+Skor akhir (S)        : NA
+
+[14]
+ID                    : K03-014
+Jenis sampah          : ORGANIK
+Kontaminasi (%)       : 14.04
+Karakteristik material: MUDAH_TERURAI
+Tingkat bahaya        : 0
+Potensi daur ulang (%) : 56.06
+Volume (kg/hari)      : 308.15
+Status                : VALID
+Skor akhir (S)        : NA
+
+[15]
+ID                    : K03-015
+Jenis sampah          : ORGANIK
+Kontaminasi (%)       : 24.81
+Karakteristik material: MUDAH_TERURAI
+Tingkat bahaya        : 1
+Potensi daur ulang (%) : 52.70
+Volume (kg/hari)      : 222.74
+Status                : VALID
+Skor akhir (S)        : NA
+
+[16]
+ID                    : K03-016
+Jenis sampah          : RESIDU
+Kontaminasi (%)       : 45.00
+Karakteristik material: RESIDU
+Tingkat bahaya        : 2
+Potensi daur ulang (%) : 15.37
+Volume (kg/hari)      : 40.72
+Status                : VALID
+Skor akhir (S)        : NA
+
+[17]
+ID                    : K03-017
+Jenis sampah          : ORGANIK
+Kontaminasi (%)       : 39.03
+Karakteristik material: MUDAH_TERURAI
+Tingkat bahaya        : 1
+Potensi daur ulang (%) : 72.62
+Volume (kg/hari)      : 96.17
+Status                : VALID
+Skor akhir (S)        : NA
+
+[18]
+ID                    : K03-018
+Jenis sampah          : RESIDU
+Kontaminasi (%)       : 77.48
+Karakteristik material: RESIDU
+Tingkat bahaya        : 2
+Potensi daur ulang (%) : 0.00
+Volume (kg/hari)      : 35.28
+Status                : VALID
+Skor akhir (S)        : NA
+
+[19]
+ID                    : K03-019
+Jenis sampah          : ORGANIK
+Kontaminasi (%)       : 31.21
+Karakteristik material: MUDAH_TERURAI
+Tingkat bahaya        : 1
+Potensi daur ulang (%) : 72.03
+Volume (kg/hari)      : 133.00
+Status                : VALID
+Skor akhir (S)        : NA
+
+[20]
+ID                    : K03-020
+Jenis sampah          : RESIDU
+Kontaminasi (%)       : 60.49
+Karakteristik material: RESIDU
+Tingkat bahaya        : 2
+Potensi daur ulang (%) : 19.55
+Volume (kg/hari)      : 51.01
+Status                : VALID
+Skor akhir (S)        : NA
+
+[21]
+ID                    : K03-021
+Jenis sampah          : ANORGANIK_DAUR_ULANG
+Kontaminasi (%)       : 15.56
+Karakteristik material: RESIDU
+Tingkat bahaya        : 0
+Potensi daur ulang (%) : 88.75
+Volume (kg/hari)      : 84.47
+Status                : VALID
+Skor akhir (S)        : NA
+
+[22]
+ID                    : K03-022
+Jenis sampah          : ORGANIK
+Kontaminasi (%)       : 33.54
+Karakteristik material: MUDAH_TERURAI
+Tingkat bahaya        : 0
+Potensi daur ulang (%) : 61.52
+Volume (kg/hari)      : 305.02
+Status                : VALID
+Skor akhir (S)        : NA
+
+[23]
+ID                    : K03-023
+Jenis sampah          : ANORGANIK_DAUR_ULANG
+Kontaminasi (%)       : 18.41
+Karakteristik material: DAPAT_DIDAUR_ULANG
+Tingkat bahaya        : 0
+Potensi daur ulang (%) : 72.69
+Volume (kg/hari)      : 156.59
+Status                : VALID
+Skor akhir (S)        : NA
+
+[24]
+ID                    : K03-024
+Jenis sampah          : ANORGANIK_DAUR_ULANG
+Kontaminasi (%)       : 16.51
+Karakteristik material: DAPAT_DIDAUR_ULANG
+Tingkat bahaya        : 0
+Potensi daur ulang (%) : 72.41
+Volume (kg/hari)      : 124.13
+Status                : VALID
+Skor akhir (S)        : NA
+
+[25]
+ID                    : K03-025
+Jenis sampah          : B3
+Kontaminasi (%)       : 45.16
+Karakteristik material: BERBAHAYA
+Tingkat bahaya        : 4
+Potensi daur ulang (%) : 6.55
+Volume (kg/hari)      : 19.94
+Status                : VALID
+Skor akhir (S)        : NA
+
+[26]
+ID                    : K03-026
+Jenis sampah          : RESIDU
+Kontaminasi (%)       : 67.86
+Karakteristik material: RESIDU
+Tingkat bahaya        : 2
+Potensi daur ulang (%) : 8.44
+Volume (kg/hari)      : 76.02
+Status                : VALID
+Skor akhir (S)        : NA
+
+[27]
+ID                    : K03-027
+Jenis sampah          : ORGANIK
+Kontaminasi (%)       : 20.48
+Karakteristik material: RESIDU
+Tingkat bahaya        : 0
+Potensi daur ulang (%) : 50.69
+Volume (kg/hari)      : 37.65
+Status                : VALID
+Skor akhir (S)        : NA
+
+[28]
+ID                    : K03-028
+Jenis sampah          : B3
+Kontaminasi (%)       : 31.23
+Karakteristik material: BERBAHAYA
+Tingkat bahaya        : 3
+Potensi daur ulang (%) : 7.17
+Volume (kg/hari)      : 33.76
+Status                : VALID
+Skor akhir (S)        : NA
+
+[29]
+ID                    : K03-029
+Jenis sampah          : RESIDU
+Kontaminasi (%)       : 51.47
+Karakteristik material: RESIDU
+Tingkat bahaya        : 1
+Potensi daur ulang (%) : 0.00
+Volume (kg/hari)      : 41.59
+Status                : VALID
+Skor akhir (S)        : NA
+
+[30]
+ID                    : K03-030
+Jenis sampah          : ANORGANIK_DAUR_ULANG
+Kontaminasi (%)       : 6.90
+Karakteristik material: DAPAT_DIDAUR_ULANG
+Tingkat bahaya        : 1
+Potensi daur ulang (%) : 88.68
+Volume (kg/hari)      : 68.33
+Status                : VALID
+Skor akhir (S)        : NA
+
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: ID: Jenis sampah (ORGANIK/ANORGANIK_DAUR_ULANG/RESIDU/B3): Kontaminasi persen (0-100, kosongkan jika tidak diketahui): Karakteristik material (MUDAH_TERURAI/DAPAT_DIDAUR_ULANG/RESIDU/BERBAHAYA): Tingkat bahaya (0-4, kosongkan jika tidak diketahui): Potensi daur ulang persen (0-100, kosongkan jika tidak diketahui): Volume kg per hari (1-500, kosongkan jika tidak diketahui): Record ditambahkan. Status: VALID
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: ID yang diubah: Data saat ini:
+ID                    : K03-031
+Jenis sampah          : ORGANIK
+Kontaminasi (%)       : 5.00
+Karakteristik material: MUDAH_TERURAI
+Tingkat bahaya        : 1
+Potensi daur ulang (%) : 60.00
+Volume (kg/hari)      : 20.00
+Status                : VALID
+Skor akhir (S)        : NA
+ID: Jenis sampah (ORGANIK/ANORGANIK_DAUR_ULANG/RESIDU/B3): Kontaminasi persen (0-100, kosongkan jika tidak diketahui): Karakteristik material (MUDAH_TERURAI/DAPAT_DIDAUR_ULANG/RESIDU/BERBAHAYA): Tingkat bahaya (0-4, kosongkan jika tidak diketahui): Potensi daur ulang persen (0-100, kosongkan jika tidak diketahui): Volume kg per hari (1-500, kosongkan jika tidak diketahui): Record diperbarui. Status: VALID
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: ID yang dicari: ID                    : K03-031
+Jenis sampah          : ORGANIK
+Kontaminasi (%)       : 10.00
+Karakteristik material: DAPAT_DIDAUR_ULANG
+Tingkat bahaya        : 2
+Potensi daur ulang (%) : 80.00
+Volume (kg/hari)      : 30.00
+Status                : VALID
+Skor akhir (S)        : NA
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Jenis sampah yang dicari: Record pertama dengan jenis ORGANIK:
+ID                    : K03-002
+Jenis sampah          : ORGANIK
+Kontaminasi (%)       : 0.00
+Karakteristik material: MUDAH_TERURAI
+Tingkat bahaya        : 0
+Potensi daur ulang (%) : 100.00
+Volume (kg/hari)      : 5.00
+Status                : VALID
+Skor akhir (S)        : NA
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: ID yang dihapus: Record dihapus: K03-031
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Skor akhir (S) dihitung: 30 dari 30 record VALID.
+M1 terhitung: 30/30; M2 terhitung: 30/30.
+Rentang kontaminasi VALID: 0.00 s.d. 100.00 %
+Rentang potensi daur ulang VALID: 0.00 s.d. 100.00 %
+Rentang volume VALID: 1.00 s.d. 500.00 kg/hari
+Hanya record VALID dengan M1 dan M2 lengkap yang mendapat S = 0.50*M1 + 0.50*M2.
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: ID yang dicari: ID                    : K03-001
+Jenis sampah          : ANORGANIK_DAUR_ULANG
+Kontaminasi (%)       : 2.00
+Karakteristik material: DAPAT_DIDAUR_ULANG
+Tingkat bahaya        : 0
+Potensi daur ulang (%) : 95.00
+Volume (kg/hari)      : 15.00
+Status                : VALID
+Skor jenis (M1)       : 75.00
+Skor kontaminasi (M1) : 98.00
+Skor karakteristik M1 : 80.00
+M1                    : 82.90
+Skor bahaya (M2)      : 0.00
+Skor daur ulang (M2)  : 95.00
+Skor volume (M2)      : 2.81
+M2                    : 33.95
+Skor akhir (S)        : 58.43
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Menghitung ulang M1, M2, dan S sebelum ranking...
+Skor akhir (S) dihitung: 30 dari 30 record VALID.
+M1 terhitung: 30/30; M2 terhitung: 30/30.
+Rentang kontaminasi VALID: 0.00 s.d. 100.00 %
+Rentang potensi daur ulang VALID: 0.00 s.d. 100.00 %
+Rentang volume VALID: 1.00 s.d. 500.00 kg/hari
+Call trace runtime:
+[CALL] showRanking
+[CALL]   buildRanking
+[CALL]     selectionSortByPriority
+[RETURN]     selectionSortByPriority
+[RETURN]   buildRanking
+Ranking final (S = 0.50*M1 + 0.50*M2; 30 record VALID):
+1. K03-002 | S=67.60 | M1=100.00 | M2=35.20
+2. K03-019 | S=66.23 | M1=90.64 | M2=41.82
+3. K03-015 | S=66.06 | M1=92.56 | M2=39.55
+4. K03-014 | S=65.40 | M1=95.79 | M2=35.01
+5. K03-017 | S=64.24 | M1=88.29 | M2=40.19
+6. K03-010 | S=64.04 | M1=92.05 | M2=36.02
+7. K03-011 | S=63.99 | M1=80.72 | M2=47.27
+8. K03-022 | S=63.35 | M1=89.94 | M2=36.76
+9. K03-030 | S=62.92 | M1=81.43 | M2=44.41
+10. K03-012 | S=62.47 | M1=79.49 | M2=45.44
+11. K03-005 | S=60.35 | M1=90.29 | M2=30.41
+12. K03-001 | S=58.43 | M1=82.90 | M2=33.95
+13. K03-023 | S=55.61 | M1=77.98 | M2=33.24
+14. K03-024 | S=55.03 | M1=78.55 | M2=31.51
+15. K03-008 | S=52.52 | M1=69.60 | M2=35.45
+16. K03-021 | S=52.04 | M1=68.83 | M2=35.24
+17. K03-027 | S=49.72 | M1=79.86 | M2=19.58
+18. K03-003 | S=31.75 | M1=18.50 | M2=45.00
+19. K03-016 | S=31.18 | M1=35.00 | M2=27.37
+20. K03-020 | S=29.85 | M1=30.35 | M2=29.35
+21. K03-025 | S=29.85 | M1=16.45 | M2=43.24
+22. K03-006 | S=29.25 | M1=16.15 | M2=42.36
+23. K03-007 | S=28.70 | M1=14.40 | M2=42.99
+24. K03-026 | S=27.43 | M1=28.14 | M2=26.71
+25. K03-028 | S=27.39 | M1=20.63 | M2=34.15
+26. K03-004 | S=24.50 | M1=9.00 | M2=40.00
+27. K03-018 | S=23.49 | M1=25.26 | M2=21.72
+28. K03-029 | S=22.55 | M1=33.06 | M2=12.03
+29. K03-013 | S=21.43 | M1=29.51 | M2=13.35
+30. K03-009 | S=20.86 | M1=28.36 | M2=13.37
+[RETURN] showRanking
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Dataset dimuat: 30 record.
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Jumlah record: 30
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Peta pointer (debug): head=0x63519b8099c0 count=30
+node=0x63519b8099c0 next=0x63519b809b50 id=K03-001
+node=0x63519b809b50 next=0x63519b809c80 id=K03-002
+node=0x63519b809c80 next=0x63519b809db0 id=K03-003
+node=0x63519b809db0 next=0x63519b809ee0 id=K03-004
+node=0x63519b809ee0 next=0x63519b80a010 id=K03-005
+node=0x63519b80a010 next=0x63519b80a140 id=K03-006
+node=0x63519b80a140 next=0x63519b80a270 id=K03-007
+node=0x63519b80a270 next=0x63519b80a3a0 id=K03-008
+node=0x63519b80a3a0 next=0x63519b810600 id=K03-009
+node=0x63519b810600 next=0x63519b810760 id=K03-010
+node=0x63519b810760 next=0x63519b8108f0 id=K03-011
+node=0x63519b8108f0 next=0x63519b810a80 id=K03-012
+node=0x63519b810a80 next=0x63519b810bb0 id=K03-013
+node=0x63519b810bb0 next=0x63519b810ce0 id=K03-014
+node=0x63519b810ce0 next=0x63519b810e10 id=K03-015
+node=0x63519b810e10 next=0x63519b810f40 id=K03-016
+node=0x63519b810f40 next=0x63519b811070 id=K03-017
+node=0x63519b811070 next=0x63519b8111a0 id=K03-018
+node=0x63519b8111a0 next=0x63519b8112d0 id=K03-019
+node=0x63519b8112d0 next=0x63519b811400 id=K03-020
+node=0x63519b811400 next=0x63519b811530 id=K03-021
+node=0x63519b811530 next=0x63519b811690 id=K03-022
+node=0x63519b811690 next=0x63519b811820 id=K03-023
+node=0x63519b811820 next=0x63519b8119b0 id=K03-024
+node=0x63519b8119b0 next=0x63519b811ae0 id=K03-025
+node=0x63519b811ae0 next=0x63519b811c10 id=K03-026
+node=0x63519b811c10 next=0x63519b811d40 id=K03-027
+node=0x63519b811d40 next=0x63519b811e70 id=K03-028
+node=0x63519b811e70 next=0x63519b811fa0 id=K03-029
+node=0x63519b811fa0 next=0 id=K03-030
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Riwayat aktivitas (Stack LIFO) diimplementasikan pada tahap 09; belum ada perubahan data.
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Simpan dataset diimplementasikan pada tahap 09; belum ada file yang ditulis.
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (tahap 09)
+10. Muat ulang dataset CSV
+11. Simpan dataset CSV (tahap 09)
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+0. Keluar
+Pilih menu: Keluar.
