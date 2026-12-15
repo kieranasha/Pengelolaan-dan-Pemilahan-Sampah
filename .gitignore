@@ -1,0 +1,4 @@
+/app
+/test_*
+/data/dataset_hasil.csv
+*.tmp

@@ -1,0 +1,6 @@
+NOT VERIFIED
+Alasan: demo web sudah tersedia sebagai file statis di web/ dan docs/, tetapi publikasi GitHub Pages
+belum dijalankan karena persetujuan eksplisit pemilik repository belum diberikan (AGENTS.md bagian 7
+dan prompt 12). Tidak ada URL yang dikarang dan belum ada akses tanpa login yang diuji.
+Langkah berikutnya: setujui publikasi, push ke repository, aktifkan Pages dari folder /docs, lalu uji
+URL hasil deployment dalam mode tanpa login sebelum mengganti isi file ini.

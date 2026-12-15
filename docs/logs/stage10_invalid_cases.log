@@ -1,0 +1,17 @@
+load_ok=yes count=15 err=
+final=0 failed=0
+E-EMPTY-JENIS|DATA_INCOMPLETE|NOSCORE|jenis_sampah kosong
+E-UNKNOWN-JENIS|INVALID|NOSCORE|jenis_sampah tidak dikenal
+E-CONTAM-NEG|INVALID|NOSCORE|kontaminasi_persen di luar rentang
+E-CONTAM-101|INVALID|NOSCORE|kontaminasi_persen di luar rentang
+E-EMPTY-KAR|DATA_INCOMPLETE|NOSCORE|karakteristik_material kosong
+E-UNKNOWN-KAR|INVALID|NOSCORE|karakteristik_material tidak dikenal
+E-HAZ-EMPTY|DATA_INCOMPLETE|NOSCORE|tingkat_bahaya kosong
+E-HAZ-5|INVALID|NOSCORE|tingkat_bahaya di luar rentang
+E-POT-NEG|INVALID|NOSCORE|potensi_daur_ulang_persen di luar rentang
+E-POT-101|INVALID|NOSCORE|potensi_daur_ulang_persen di luar rentang
+E-VOL-0|INVALID|NOSCORE|volume_kg_per_hari di luar rentang
+E-VOL-NEG|INVALID|NOSCORE|volume_kg_per_hari di luar rentang
+E-MISSING-CONTAM|DATA_INCOMPLETE|NOSCORE|kontaminasi_persen kosong
+E-MISSING-POT|DATA_INCOMPLETE|NOSCORE|potensi_daur_ulang_persen kosong
+E-MISSING-VOL|DATA_INCOMPLETE|NOSCORE|volume_kg_per_hari kosong

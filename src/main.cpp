@@ -1,3 +1,4 @@
+#include "activity_stack.hpp"
 #include "algorithms.hpp"
 #include "csv_loader.hpp"
 #include "linked_list.hpp"
@@ -8,15 +9,21 @@
 #include "scoring.hpp"
 #include "validation.hpp"
 
+#include <cstddef>
 #include <iomanip>
 #include <iostream>
 #include <optional>
 #include <sstream>
 #include <stdexcept>
 #include <string>
+#include <utility>
+#include <vector>
 
 namespace {
 
+using k03::Activity;
+using k03::ActivityKind;
+using k03::ActivityStack;
 using k03::Candidate;
 using k03::CandidateList;
 using k03::LoadOptions;
@@ -24,6 +31,7 @@ using k03::LoadResult;
 using k03::Node;
 using k03::RawRecord;
 using k03::RecordStatus;
+using k03::SaveResult;
 using k03::ValidationResult;
 
 std::string formatNumber(double value) {
@@ -130,6 +138,14 @@ void printPointerMap(const CandidateList& list) {
     }
 }
 
+void recordActivity(ActivityStack& history, const Activity& activity) {
+    if (!history.push(activity)) {
+        std::cout << "Peringatan: riwayat penuh (kapasitas "
+                  << history.capacity() << "), entri " << activity.aksi
+                  << " tidak dicatat. Data aplikasi tetap tersimpan.\n";
+    }
+}
+
 bool ask(const std::string& label, std::string& value) {
     std::cout << label;
     if (!std::getline(std::cin, value)) {
@@ -174,7 +190,7 @@ bool inputRawRecord(RawRecord& raw) {
                raw.volume);
 }
 
-void addRecord(CandidateList& list) {
+void addRecord(CandidateList& list, ActivityStack& history) {
     RawRecord raw;
     if (!inputRawRecord(raw)) {
         return;
@@ -191,9 +207,13 @@ void addRecord(CandidateList& list) {
     }
     std::cout << "Record ditambahkan. Status: "
               << k03::statusToString(validation.candidate.status) << '\n';
+    recordActivity(history,
+                   Activity{ActivityKind::ADD, "TAMBAH",
+                            "ID " + validation.candidate.id, std::nullopt,
+                            validation.candidate, std::nullopt});
 }
 
-void updateRecord(CandidateList& list) {
+void updateRecord(CandidateList& list, ActivityStack& history) {
     std::string id;
     if (!ask("ID yang diubah: ", id)) {
         return;
@@ -203,8 +223,9 @@ void updateRecord(CandidateList& list) {
         std::cout << "ID tidak ditemukan: " << id << '\n';
         return;
     }
+    const Candidate previous = current->data;
     std::cout << "Data saat ini:\n";
-    printCandidate(current->data);
+    printCandidate(previous);
 
     RawRecord raw;
     if (!inputRawRecord(raw)) {
@@ -222,17 +243,30 @@ void updateRecord(CandidateList& list) {
     }
     std::cout << "Record diperbarui. Status: "
               << k03::statusToString(validation.candidate.status) << '\n';
+    recordActivity(history,
+                   Activity{ActivityKind::UPDATE, "UBAH",
+                            "ID " + id + " -> " + validation.candidate.id,
+                            previous, validation.candidate, std::nullopt});
 }
 
-void deleteRecord(CandidateList& list) {
+void deleteRecord(CandidateList& list, ActivityStack& history) {
     std::string id;
     if (!ask("ID yang dihapus: ", id)) {
         return;
     }
+    const Node* node = list.findNodeById(id);
+    if (node == nullptr) {
+        std::cout << "ID tidak ditemukan: " << id << '\n';
+        return;
+    }
+    const Candidate removed = node->data;
     if (list.deleteById(id)) {
         std::cout << "Record dihapus: " << id << '\n';
+        recordActivity(history,
+                       Activity{ActivityKind::DELETE, "HAPUS", "ID " + id,
+                                removed, std::nullopt, std::nullopt});
     } else {
-        std::cout << "ID tidak ditemukan: " << id << '\n';
+        std::cout << "Gagal menghapus record: " << id << '\n';
     }
 }
 
@@ -323,18 +357,149 @@ void showRankingMenu(CandidateList& list) {
     k03::showRanking(list, std::cout, true, 0);
 }
 
-void showHistoryPlaceholder() {
-    std::cout << "Riwayat aktivitas (Stack LIFO) diimplementasikan pada tahap "
-                 "09; belum ada perubahan data.\n";
+void loadCsvMenu(CandidateList& list, ActivityStack& history) {
+    std::string path;
+    if (!ask("Path CSV yang dimuat [data/dataset_synthetic.csv]: ", path)) {
+        return;
+    }
+    if (path.empty()) {
+        path = "data/dataset_synthetic.csv";
+    }
+
+    const std::vector<Candidate> snapshot = list.toVector();
+    LoadOptions options;
+    options.requireAllValid = true;
+    const LoadResult result = k03::loadCsv(path, list, options);
+    if (!result.ok) {
+        std::cout << "Gagal memuat CSV";
+        if (result.errorLine != 0) {
+            std::cout << " pada baris " << result.errorLine;
+        }
+        std::cout << ": " << result.error << '\n';
+        std::cout << "Data aktif tidak berubah (load transactional).\n";
+        return;
+    }
+    std::cout << "CSV dimuat: " << result.recordsLoaded << " record dari "
+              << path << ".\n";
+    recordActivity(history,
+                   Activity{ActivityKind::LOAD, "MUAT",
+                            path + " (" + std::to_string(result.recordsLoaded) +
+                                " record)",
+                            std::nullopt, std::nullopt, snapshot});
 }
 
-void saveDatasetPlaceholder() {
-    std::cout << "Simpan dataset diimplementasikan pada tahap 09; belum ada "
-                 "file yang ditulis.\n";
+void saveCsvMenu(const CandidateList& list, ActivityStack& history) {
+    std::string path;
+    if (!ask("Path CSV tujuan [data/dataset_hasil.csv]: ", path)) {
+        return;
+    }
+    if (path.empty()) {
+        path = "data/dataset_hasil.csv";
+    }
+    const SaveResult result = k03::saveCsv(path, list);
+    if (!result.ok) {
+        std::cout << "Gagal menyimpan: " << result.error << '\n';
+        return;
+    }
+    std::cout << "Dataset disimpan: " << result.recordsWritten
+              << " record ke " << path << ".\n";
+    recordActivity(history,
+                   Activity{ActivityKind::SAVE, "SIMPAN",
+                            path + " (" + std::to_string(result.recordsWritten) +
+                                " record)",
+                            std::nullopt, std::nullopt, std::nullopt});
+}
+
+void showHistory(const ActivityStack& history) {
+    std::cout << "Riwayat aktivitas (Stack LIFO): " << history.size() << "/"
+              << history.capacity() << " entri.\n";
+    if (history.isEmpty()) {
+        std::cout << "Riwayat kosong (underflow jika pop/peek).\n";
+        return;
+    }
+    for (std::size_t offset = 0; offset < history.size(); ++offset) {
+        const Activity* activity = history.fromTop(offset);
+        if (activity == nullptr) {
+            break;
+        }
+        std::cout << (offset == 0 ? "[TOP] " : "      ") << (offset + 1)
+                  << ". " << activity->aksi << " - " << activity->detail
+                  << '\n';
+    }
+    std::cout << "Entri TOP adalah aktivitas terakhir; urutan ini adalah LIFO.\n";
+}
+
+void undoLastActivity(CandidateList& list, ActivityStack& history) {
+    Activity activity;
+    if (!history.pop(activity)) {
+        std::cout << "Riwayat kosong: undo gagal (underflow).\n";
+        return;
+    }
+
+    std::string error;
+    switch (activity.kind) {
+        case ActivityKind::ADD:
+            if (!activity.after.has_value()) {
+                std::cout << "Undo TAMBAH gagal: data pemulihan tidak ada.\n";
+            } else if (list.deleteById(activity.after->id)) {
+                std::cout << "Undo TAMBAH: record " << activity.after->id
+                          << " dihapus.\n";
+            } else {
+                std::cout << "Undo TAMBAH gagal: record "
+                          << activity.after->id << " tidak ditemukan.\n";
+            }
+            break;
+        case ActivityKind::UPDATE:
+            if (!activity.before.has_value() || !activity.after.has_value()) {
+                std::cout << "Undo UBAH gagal: data pemulihan tidak ada.\n";
+            } else if (list.updateById(activity.after->id, *activity.before,
+                                       error)) {
+                std::cout << "Undo UBAH: record " << activity.after->id
+                          << " dikembalikan ke data sebelumnya.\n";
+            } else {
+                std::cout << "Undo UBAH gagal: " << error << '\n';
+            }
+            break;
+        case ActivityKind::DELETE:
+            if (!activity.before.has_value()) {
+                std::cout << "Undo HAPUS gagal: data pemulihan tidak ada.\n";
+            } else if (list.append(*activity.before, error)) {
+                std::cout << "Undo HAPUS: record " << activity.before->id
+                          << " dipulihkan.\n";
+            } else {
+                std::cout << "Undo HAPUS gagal: " << error << '\n';
+            }
+            break;
+        case ActivityKind::LOAD:
+            if (!activity.beforeAll.has_value()) {
+                std::cout << "Undo MUAT gagal: snapshot data tidak ada.\n";
+            } else {
+                CandidateList restored;
+                bool ok = true;
+                for (const Candidate& candidate : *activity.beforeAll) {
+                    if (!restored.append(candidate, error)) {
+                        ok = false;
+                        break;
+                    }
+                }
+                if (!ok) {
+                    std::cout << "Undo MUAT gagal: " << error << '\n';
+                } else {
+                    list = std::move(restored);
+                    std::cout << "Undo MUAT: data sebelum load dipulihkan ("
+                              << list.count() << " record).\n";
+                }
+            }
+            break;
+        case ActivityKind::SAVE:
+            std::cout << "Undo SIMPAN: simpan tidak mengubah data; entri "
+                         "di-pop dari stack.\n";
+            break;
+    }
 }
 
 void printMenu() {
-    std::cout << "\n=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 08 ===\n"
+    std::cout << "\n=== K03 Pengelolaan dan Pemilahan Sampah - Final (data sintetis) ===\n"
               << "1. Tampilkan semua record\n"
               << "2. Tambah record\n"
               << "3. Ubah record\n"
@@ -343,16 +508,17 @@ void printMenu() {
               << "6. Tampilkan ranking final + Call Stack trace\n"
               << "7. Cari record berdasarkan ID (Linear Search)\n"
               << "8. Cari record berdasarkan jenis sampah (Linear Search)\n"
-              << "9. Riwayat aktivitas (tahap 09)\n"
-              << "10. Muat ulang dataset CSV\n"
-              << "11. Simpan dataset CSV (tahap 09)\n"
+              << "9. Riwayat aktivitas (Stack LIFO)\n"
+              << "10. Muat CSV transactional\n"
+              << "11. Simpan dataset CSV\n"
               << "12. Jumlah record\n"
               << "13. Tampilkan peta pointer (debug)\n"
+              << "14. Undo aktivitas terakhir (LIFO)\n"
               << "0. Keluar\n"
               << "Pilih menu: ";
 }
 
-void mainMenu(CandidateList& list) {
+void mainMenu(CandidateList& list, ActivityStack& history) {
     bool running = true;
     while (running) {
         printMenu();
@@ -374,13 +540,13 @@ void mainMenu(CandidateList& list) {
                 printList(list);
                 break;
             case 2:
-                addRecord(list);
+                addRecord(list, history);
                 break;
             case 3:
-                updateRecord(list);
+                updateRecord(list, history);
                 break;
             case 4:
-                deleteRecord(list);
+                deleteRecord(list, history);
                 break;
             case 5:
                 calculateScoresMenu(list);
@@ -395,19 +561,22 @@ void mainMenu(CandidateList& list) {
                 findRecordByJenis(list);
                 break;
             case 9:
-                showHistoryPlaceholder();
+                showHistory(history);
                 break;
             case 10:
-                loadDataset(list);
+                loadCsvMenu(list, history);
                 break;
             case 11:
-                saveDatasetPlaceholder();
+                saveCsvMenu(list, history);
                 break;
             case 12:
                 std::cout << "Jumlah record: " << list.count() << '\n';
                 break;
             case 13:
                 printPointerMap(list);
+                break;
+            case 14:
+                undoLastActivity(list, history);
                 break;
             default:
                 std::cout << "Menu tidak tersedia.\n";
@@ -420,8 +589,9 @@ void mainMenu(CandidateList& list) {
 
 int main() {
     CandidateList list;
+    ActivityStack history;
     loadDataset(list);
-    mainMenu(list);
+    mainMenu(list, history);
     std::cout << "Keluar.\n";
     return 0;
 }

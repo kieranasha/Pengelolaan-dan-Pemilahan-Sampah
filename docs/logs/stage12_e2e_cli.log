@@ -1,0 +1,330 @@
+Dataset dimuat: 30 record.
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Final (data sintetis) ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (Stack LIFO)
+10. Muat CSV transactional
+11. Simpan dataset CSV
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+14. Undo aktivitas terakhir (LIFO)
+0. Keluar
+Pilih menu: Skor akhir (S) dihitung: 30 dari 30 record VALID.
+M1 terhitung: 30/30; M2 terhitung: 30/30.
+Rentang kontaminasi VALID: 0.00 s.d. 100.00 %
+Rentang potensi daur ulang VALID: 0.00 s.d. 100.00 %
+Rentang volume VALID: 1.00 s.d. 500.00 kg/hari
+Hanya record VALID dengan M1 dan M2 lengkap yang mendapat S = 0.50*M1 + 0.50*M2.
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Final (data sintetis) ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (Stack LIFO)
+10. Muat CSV transactional
+11. Simpan dataset CSV
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+14. Undo aktivitas terakhir (LIFO)
+0. Keluar
+Pilih menu: Menghitung ulang M1, M2, dan S sebelum ranking...
+Skor akhir (S) dihitung: 30 dari 30 record VALID.
+M1 terhitung: 30/30; M2 terhitung: 30/30.
+Rentang kontaminasi VALID: 0.00 s.d. 100.00 %
+Rentang potensi daur ulang VALID: 0.00 s.d. 100.00 %
+Rentang volume VALID: 1.00 s.d. 500.00 kg/hari
+Call trace runtime:
+[CALL] showRanking
+[CALL]   buildRanking
+[CALL]     selectionSortByPriority
+[RETURN]     selectionSortByPriority
+[RETURN]   buildRanking
+Ranking final (S = 0.50*M1 + 0.50*M2; 30 record VALID):
+1. K03-002 | S=67.60 | M1=100.00 | M2=35.20
+2. K03-019 | S=66.23 | M1=90.64 | M2=41.82
+3. K03-015 | S=66.06 | M1=92.56 | M2=39.55
+4. K03-014 | S=65.40 | M1=95.79 | M2=35.01
+5. K03-017 | S=64.24 | M1=88.29 | M2=40.19
+6. K03-010 | S=64.04 | M1=92.05 | M2=36.02
+7. K03-011 | S=63.99 | M1=80.72 | M2=47.27
+8. K03-022 | S=63.35 | M1=89.94 | M2=36.76
+9. K03-030 | S=62.92 | M1=81.43 | M2=44.41
+10. K03-012 | S=62.47 | M1=79.49 | M2=45.44
+11. K03-005 | S=60.35 | M1=90.29 | M2=30.41
+12. K03-001 | S=58.43 | M1=82.90 | M2=33.95
+13. K03-023 | S=55.61 | M1=77.98 | M2=33.24
+14. K03-024 | S=55.03 | M1=78.55 | M2=31.51
+15. K03-008 | S=52.52 | M1=69.60 | M2=35.45
+16. K03-021 | S=52.04 | M1=68.83 | M2=35.24
+17. K03-027 | S=49.72 | M1=79.86 | M2=19.58
+18. K03-003 | S=31.75 | M1=18.50 | M2=45.00
+19. K03-016 | S=31.18 | M1=35.00 | M2=27.37
+20. K03-020 | S=29.85 | M1=30.35 | M2=29.35
+21. K03-025 | S=29.85 | M1=16.45 | M2=43.24
+22. K03-006 | S=29.25 | M1=16.15 | M2=42.36
+23. K03-007 | S=28.70 | M1=14.40 | M2=42.99
+24. K03-026 | S=27.43 | M1=28.14 | M2=26.71
+25. K03-028 | S=27.39 | M1=20.63 | M2=34.15
+26. K03-004 | S=24.50 | M1=9.00 | M2=40.00
+27. K03-018 | S=23.49 | M1=25.26 | M2=21.72
+28. K03-029 | S=22.55 | M1=33.06 | M2=12.03
+29. K03-013 | S=21.43 | M1=29.51 | M2=13.35
+30. K03-009 | S=20.86 | M1=28.36 | M2=13.37
+[RETURN] showRanking
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Final (data sintetis) ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (Stack LIFO)
+10. Muat CSV transactional
+11. Simpan dataset CSV
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+14. Undo aktivitas terakhir (LIFO)
+0. Keluar
+Pilih menu: ID yang dicari: ID                    : K03-002
+Jenis sampah          : ORGANIK
+Kontaminasi (%)       : 0.00
+Karakteristik material: MUDAH_TERURAI
+Tingkat bahaya        : 0
+Potensi daur ulang (%) : 100.00
+Volume (kg/hari)      : 5.00
+Status                : VALID
+Skor jenis (M1)       : 100.00
+Skor kontaminasi (M1) : 100.00
+Skor karakteristik M1 : 100.00
+M1                    : 100.00
+Skor bahaya (M2)      : 0.00
+Skor daur ulang (M2)  : 100.00
+Skor volume (M2)      : 0.80
+M2                    : 35.20
+Skor akhir (S)        : 67.60
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Final (data sintetis) ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (Stack LIFO)
+10. Muat CSV transactional
+11. Simpan dataset CSV
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+14. Undo aktivitas terakhir (LIFO)
+0. Keluar
+Pilih menu: Jenis sampah yang dicari: Record pertama dengan jenis ORGANIK:
+ID                    : K03-002
+Jenis sampah          : ORGANIK
+Kontaminasi (%)       : 0.00
+Karakteristik material: MUDAH_TERURAI
+Tingkat bahaya        : 0
+Potensi daur ulang (%) : 100.00
+Volume (kg/hari)      : 5.00
+Status                : VALID
+Skor jenis (M1)       : 100.00
+Skor kontaminasi (M1) : 100.00
+Skor karakteristik M1 : 100.00
+M1                    : 100.00
+Skor bahaya (M2)      : 0.00
+Skor daur ulang (M2)  : 100.00
+Skor volume (M2)      : 0.80
+M2                    : 35.20
+Skor akhir (S)        : 67.60
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Final (data sintetis) ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (Stack LIFO)
+10. Muat CSV transactional
+11. Simpan dataset CSV
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+14. Undo aktivitas terakhir (LIFO)
+0. Keluar
+Pilih menu: Jumlah record: 30
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Final (data sintetis) ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (Stack LIFO)
+10. Muat CSV transactional
+11. Simpan dataset CSV
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+14. Undo aktivitas terakhir (LIFO)
+0. Keluar
+Pilih menu: Peta pointer (debug): head=0x5f918a807d80 count=30
+node=0x5f918a807d80 next=0x5f918a807f10 id=K03-002
+node=0x5f918a807f10 next=0x5f918a808040 id=K03-019
+node=0x5f918a808040 next=0x5f918a808170 id=K03-015
+node=0x5f918a808170 next=0x5f918a8082a0 id=K03-014
+node=0x5f918a8082a0 next=0x5f918a8083d0 id=K03-017
+node=0x5f918a8083d0 next=0x5f918a808500 id=K03-010
+node=0x5f918a808500 next=0x5f918a808630 id=K03-011
+node=0x5f918a808630 next=0x5f918a808760 id=K03-022
+node=0x5f918a808760 next=0x5f918a808890 id=K03-030
+node=0x5f918a808890 next=0x5f918a8089f0 id=K03-012
+node=0x5f918a8089f0 next=0x5f918a808b80 id=K03-005
+node=0x5f918a808b80 next=0x5f918a808d10 id=K03-001
+node=0x5f918a808d10 next=0x5f918a808e40 id=K03-023
+node=0x5f918a808e40 next=0x5f918a808f70 id=K03-024
+node=0x5f918a808f70 next=0x5f918a8090a0 id=K03-008
+node=0x5f918a8090a0 next=0x5f918a8091d0 id=K03-021
+node=0x5f918a8091d0 next=0x5f918a809300 id=K03-027
+node=0x5f918a809300 next=0x5f918a809430 id=K03-003
+node=0x5f918a809430 next=0x5f918a809560 id=K03-016
+node=0x5f918a809560 next=0x5f918a809690 id=K03-020
+node=0x5f918a809690 next=0x5f918a8097c0 id=K03-025
+node=0x5f918a8097c0 next=0x5f918a809920 id=K03-006
+node=0x5f918a809920 next=0x5f918a809ab0 id=K03-007
+node=0x5f918a809ab0 next=0x5f918a809c40 id=K03-026
+node=0x5f918a809c40 next=0x5f918a809d70 id=K03-028
+node=0x5f918a809d70 next=0x5f918a809ea0 id=K03-004
+node=0x5f918a809ea0 next=0x5f918a809fd0 id=K03-018
+node=0x5f918a809fd0 next=0x5f918a80a100 id=K03-029
+node=0x5f918a80a100 next=0x5f918a80a230 id=K03-013
+node=0x5f918a80a230 next=0 id=K03-009
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Final (data sintetis) ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (Stack LIFO)
+10. Muat CSV transactional
+11. Simpan dataset CSV
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+14. Undo aktivitas terakhir (LIFO)
+0. Keluar
+Pilih menu: Riwayat aktivitas (Stack LIFO): 0/100 entri.
+Riwayat kosong (underflow jika pop/peek).
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Final (data sintetis) ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (Stack LIFO)
+10. Muat CSV transactional
+11. Simpan dataset CSV
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+14. Undo aktivitas terakhir (LIFO)
+0. Keluar
+Pilih menu: Riwayat kosong: undo gagal (underflow).
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Final (data sintetis) ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (Stack LIFO)
+10. Muat CSV transactional
+11. Simpan dataset CSV
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+14. Undo aktivitas terakhir (LIFO)
+0. Keluar
+Pilih menu: Path CSV tujuan [data/dataset_hasil.csv]: Dataset disimpan: 30 record ke /tmp/opencode/stage12_saved.csv.
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Final (data sintetis) ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (Stack LIFO)
+10. Muat CSV transactional
+11. Simpan dataset CSV
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+14. Undo aktivitas terakhir (LIFO)
+0. Keluar
+Pilih menu: Path CSV yang dimuat [data/dataset_synthetic.csv]: CSV dimuat: 30 record dari /tmp/opencode/stage12_saved.csv.
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Final (data sintetis) ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (Stack LIFO)
+10. Muat CSV transactional
+11. Simpan dataset CSV
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+14. Undo aktivitas terakhir (LIFO)
+0. Keluar
+Pilih menu: Undo MUAT: data sebelum load dipulihkan (30 record).
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Final (data sintetis) ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (Stack LIFO)
+10. Muat CSV transactional
+11. Simpan dataset CSV
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+14. Undo aktivitas terakhir (LIFO)
+0. Keluar
+Pilih menu: Keluar.
+EXIT=0

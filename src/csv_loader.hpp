@@ -19,7 +19,14 @@ struct LoadResult {
     std::string error;
 };
 
+struct SaveResult {
+    bool ok = false;
+    std::size_t recordsWritten = 0;
+    std::string error;
+};
+
 LoadResult loadCsv(const std::string& path, CandidateList& target,
                    const LoadOptions& options = LoadOptions{});
+SaveResult saveCsv(const std::string& path, const CandidateList& source);
 
 }  // namespace k03

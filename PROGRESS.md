@@ -15,10 +15,10 @@
 | 06 | Implementasi M1 | DONE | Mapping 50/30/20, COST min–maks, penolakan kategori tak dikenal; 161 pemeriksaan PASS, ASan/UBSan PASS. |
 | 07 | Implementasi M2 | DONE | Ordinal bahaya, BENEFIT potensi, URGENCY volume, `max == min`; 216 pemeriksaan PASS, ASan/UBSan PASS. |
 | 08 | Integrasi menu dan ranking | DONE | `S = 0.50*M1 + 0.50*M2`; ranking final hanya VALID; 257 pemeriksaan PASS, ASan/UBSan PASS. |
-| 09 | Stack LIFO dan file handling | PENDING | — |
-| 10 | Pengujian fungsional dan algoritma | PENDING | — |
-| 11 | Validasi data, statistik, sensitivitas | PENDING | — |
-| 12 | Dokumentasi, demo, audit final | PENDING | — |
+| 09 | Stack LIFO dan file handling | DONE | Stack manual 100 entri, riwayat/undo, save atomic, load transactional; 340 pemeriksaan PASS, ASan/UBSan PASS. |
+| 10 | Pengujian fungsional dan algoritma | DONE | Clean build PASS; 340/340 test PASS; ASan/UBSan 340/340 PASS; E2E CLI PASS; dataset 30 VALID unik; web NOT RUN (web/ belum ada). |
+| 11 | Validasi data, statistik, sensitivitas | DONE | Validator C++17 PASS; 30 VALID unik; stats+sensitivitas WHAT-IF dicatat; build/test app NOT RUN (tanpa ubah source). |
+| 12 | Dokumentasi, demo, audit final | IN_PROGRESS | Deliverable lokal PASS (build/test 340, parity 11/11, audit bersih); publikasi GitHub Pages `PUBLISH_PENDING` menunggu persetujuan eksplisit. |
 
 ## Bahan sumber
 
@@ -46,13 +46,27 @@
 | `src/m1.*` | Konversi indikator M1, normalisasi COST, dan perhitungan batch record `VALID`. |
 | `src/m2.*` | Ordinal bahaya, normalisasi BENEFIT potensi/volume, dan perhitungan batch M2. |
 | `src/scoring.*` | Integrasi M1+M2, formula `S = 0.50*M1 + 0.50*M2`, dan eligibility ranking. |
-| `src/main.cpp`, `Makefile` | Aplikasi console tahap 04–08 dan target build/test. |
-| `tests/test_linked_list.cpp`, `tests/test_algorithms.cpp`, `tests/test_m1.cpp`, `tests/test_m2.cpp`, `tests/test_scoring.cpp`, `tests/fixtures/` | Test linked list, loader, sorting, searching, call stack, M1, M2, dan skor akhir. |
+| `src/activity_stack.*` | Stack LIFO manual berkapasitas 100, push/pop/peek, overflow/underflow, dan entri riwayat/undo. |
+| `src/csv_loader.*` | Load CSV transactional dan save CSV atomic dengan escaping/format konsisten. |
+| `src/main.cpp`, `Makefile` | Aplikasi console tahap 04–09 dan target build/test. |
+| `tests/test_linked_list.cpp`, `tests/test_algorithms.cpp`, `tests/test_m1.cpp`, `tests/test_m2.cpp`, `tests/test_scoring.cpp`, `tests/test_stack_csv.cpp`, `tests/fixtures/` | Test linked list, loader, sorting, searching, call stack, M1, M2, skor akhir, Stack LIFO, dan save/load CSV. |
 | `docs/algorithm_notes.md` | Pseudocode, trace, kompleksitas, dan lokasi kode tahap 05. |
 | `docs/m1_method.md` | Formula M1, mapping, normalisasi COST, penanganan status, contoh, dan bukti tahap 06. |
 | `docs/m2_method.md` | Formula M2, ordinal bahaya, normalisasi BENEFIT, penanganan status, contoh, dan bukti tahap 07. |
 | `docs/final_scoring.md` | Integrasi M1+M2, formula `S`, eligibility, ranking final, menu, dan bukti tahap 08. |
-| `docs/logs/stage04_*.log`–`docs/logs/stage08_*.log` | Bukti build/test/sanitizer, demo, trace, M1, M2, skor akhir, dan E2E tahap 04–08. |
+| `docs/stack_filehandling.md` | Stack LIFO, riwayat/undo, perbedaan Call Stack, format CSV, atomic save, load transactional, dan bukti tahap 09. |
+| `docs/logs/stage04_*.log`–`docs/logs/stage09_*.log` | Bukti build/test/sanitizer, demo, trace, M1, M2, skor akhir, Stack/CSV, dan E2E tahap 04–09. |
+| `README.md` | Tujuan, fitur, kebutuhan, build/run, struktur, dataset, demo web, troubleshooting, batasan. |
+| `docs/technical_report.md` | Laporan teknis tahap 12: masalah, IPO/flowchart, struktur data, formula, generator, RPS, implementasi, test, validasi, keterbatasan. |
+| `docs/demo_guide.md` | Panduan demo 8–12 menit dengan urutan menu, input, dan hasil yang diharapkan. |
+| `docs/rps_mapping.md` | Tabel pemetaan enam materi RPS ke file/fungsi/test/log. |
+| `docs/final_audit.md` | Audit secret, free-tier, build/test final, checklist acceptance, dan status publikasi. |
+| `TEST_PARITY.md` | 11 test vector C++17 vs demo web beserta hasil aktual. |
+| `WEB_DEMO_URL.txt` | Status URL demo; saat ini `NOT VERIFIED` karena publikasi belum dijalankan. |
+| `web/index.html`, `web/style.css`, `web/app.js` | Demo web statis; logika validasi/M1/M2/S/ranking/pencarian parity dengan C++17. |
+| `docs/index.html`, `docs/style.css`, `docs/app.js` | Salinan demo web untuk publikasi GitHub Pages dari folder `/docs`. |
+| `tools/parity_check.cpp`, `tools/parity_check.js`, `tools/check_web_ids.js` | Harness parity C++ vs web dan pemeriksaan kelengkapan DOM/asset lokal. |
+| `docs/logs/stage12_*.log` | Bukti build/test/ASan, validasi, E2E, parity, audit secret, audit free-tier, dan cek web final. |
 
 Catatan: tidak ditemukan workbook data dictionary atau dokumen pembagian kelompok terpisah di
 workspace. Data dictionary K03 diambil dari tabel indikator pada `01_analisis_spesifikasi.md`.
@@ -484,3 +498,197 @@ workspace. Data dictionary K03 diambil dari tabel indikator pada `01_analisis_sp
 - Tidak ada `git add`, `commit`, atau `push` pada tahap ini.
 - Tidak ada perubahan visibility atau aktivasi GitHub Pages.
 - Publikasi belum diminta; tidak ada URL demo yang diklaim.
+
+## Tahap 09 — Stack LIFO dan file handling
+
+**Tanggal:** 2026-12-14
+**Status:** DONE
+
+### File dibuat/diubah
+- `src/activity_stack.hpp`, `src/activity_stack.cpp` — `Activity`, `ActivityKind`, dan
+  `ActivityStack` manual berbasis array tetap 100 entri dengan push, pop, peek, `isEmpty`, `isFull`,
+  `fromTop`, dan `clear`; overflow/underflow ditolak tanpa mengubah data.
+- `src/csv_loader.hpp`, `src/csv_loader.cpp` — `saveCsv` atomic (file sementara + rename),
+  escaping koma/kutip/newline, presisi `max_digits10`, parser CSV ber-quoting, load transactional,
+  dan pesan error per baris.
+- `src/main.cpp` — riwayat aktivitas untuk tambah/ubah/hapus/muat/simpan, menu 9 riwayat LIFO,
+  menu 10 muat CSV, menu 11 simpan CSV, menu 14 undo, serta tampilan menu tahap 09.
+- `tests/test_stack_csv.cpp` — 83 pemeriksaan Stack, overflow/underflow, round-trip, escaping,
+  atomic save, dan seluruh kasus error load.
+- `Makefile` — `src/activity_stack.cpp` masuk core; target `test_stack_csv`, `test_stack_csv_asan`,
+  `test`, `test-asan`, dan `clean`.
+- `docs/stack_filehandling.md` — desain Stack, riwayat/undo, perbedaan Stack aplikasi vs Call Stack
+  runtime, format CSV, aturan transactional, dan bukti pengujian.
+- `docs/logs/stage09_build.log`, `docs/logs/stage09_tests.log`,
+  `docs/logs/stage09_asan.log`, `docs/logs/stage09_stack_csv.log`,
+  `docs/logs/stage09_app_demo.log` — bukti build, test, sanitizer, test khusus, dan demo.
+- `PROGRESS.md` — status tahap 09 dan ringkasan bukti.
+
+### Perintah yang dijalankan dan hasil aktual
+| Perintah | Hasil |
+|---|---|
+| `make clean && make build` | Build `app` exit 0, tanpa warning. **PASS**. |
+| `make test` | Enam binary test exit 0; **340 PASS, 0 FAIL** (84 + 25 + 52 + 55 + 41 + 83). **PASS**. |
+| `make test-asan` | Enam binary dengan `-fsanitize=address,undefined`; **340 PASS, 0 FAIL**; tidak ada laporan ASan/UBSan. **PASS**. |
+| `./test_stack_csv` | **83 PASS, 0 FAIL**; log tersimpan di `docs/logs/stage09_stack_csv.log`. **PASS**. |
+| Demo `./app` tambah/ubah/hapus/riwayat/undo/cari/simpan/muat/undo/keluar | Riwayat 3 entri LIFO (HAPUS, UBAH, TAMBAH); undo HAPUS/UBAH/TAMBAH berhasil; jumlah kembali 30; simpan 30 record ke `/tmp/opencode/stage09_dataset.csv`; muat 30 record; undo MUAT memulihkan 30 record. **PASS**. |
+| Pemeriksaan header dan jumlah file hasil save | Header 9 kolom benar; 31 baris = 1 header + 30 record; tidak ada file `.tmp` tersisa. **PASS**. |
+| Pencarian `std::stack`, `std::sort`, `std::find`, `std::list` di `src/` dan `tests/` | Tidak ada kecocokan; struktur dan algoritma manual tetap dipakai. **PASS**. |
+| `make clean` | Binary `app`, enam binary test, dan enam binary ASan dihapus setelah pengujian. |
+
+### Cakupan yang diperiksa
+- Stack kosong: `isEmpty`, `peek`/`fromTop` mengembalikan null, pop underflow ditolak.
+- Push tiga entri, peek/fromTop, lalu pop C-B-A sesuai LIFO; stack kosong kembali setelah pop terakhir.
+- Kapasitas 100: push ke-101 ditolak (overflow), data teratas tetap, pop membuka satu slot,
+  `clear` mengosongkan stack.
+- Riwayat aplikasi mencatat TAMBAH, UBAH, HAPUS, MUAT, dan SIMPAN; undo memakai entri teratas.
+- Undo TAMBAH menghapus record, undo UBAH memulihkan data sebelumnya, undo HAPUS meng-append record,
+  undo MUAT mengganti list dengan snapshot sebelum load, dan SIMPAN hanya di-pop.
+- Save menolak list kosong serta record `DATA_INCOMPLETE`/`INVALID`; file target lama tetap utuh.
+- Save menulis file sementara, memeriksa error buka/tulis/tutup/rename, lalu mengganti target;
+  file sementara dibersihkan pada kegagalan.
+- Round-trip tiga record membandingkan seluruh field tanpa pembulatan, termasuk ID dengan koma,
+  kutip, dan newline.
+- Load menangani file tidak ditemukan, file kosong, header salah, tanda kutip tidak ditutup,
+  field kurang, ID duplikat, dan record non-`VALID`; semua kegagalan mempertahankan data aktif.
+- Load memakai `CandidateList` sementara sehingga data aktif hanya diganti setelah seluruh baris lolos.
+- Format CSV konsisten: header baku, escaping koma/kutip/newline, `data_origin=SYNTHETIC`,
+  `seed=42`, dan nilai `double` ditulis dengan presisi internal.
+- Stack aplikasi (`ActivityStack`) dibedakan dari Call Stack runtime; menu 6 tetap menampilkan trace
+  `[CALL]`/`[RETURN]` dari pemanggilan fungsi nyata.
+
+### Masalah tersisa
+- Kegagalan fisik saat menulis (misalnya disk penuh di tengah proses) sudah ditangani di kode, tetapi
+  belum dipaksa dalam test karena sulit dibuat deterministik di lingkungan ini.
+- Save selalu menulis metadata `seed=42`; seed asal tidak disimpan di `Candidate`.
+- Load manual menerima jumlah record berapa pun selama semua `VALID`; aturan tepat 30 record tetap
+  diberlakukan saat memuat dataset awal aplikasi.
+- Riwayat aktivitas hanya hidup selama proses aplikasi berjalan, belum dipersistenkan ke file.
+- `statusReason` lama pada record yang berhasil diskor tidak dibersihkan otomatis; dataset all-`VALID`
+  saat ini tidak terdampak.
+- Render Mermaid masih `NOT RUN` karena `mmdc` tidak tersedia; tidak berubah dari tahap sebelumnya.
+
+### Status publikasi/Git
+- Tidak ada `git add`, `commit`, atau `push` pada tahap ini.
+- Tidak ada perubahan visibility atau aktivasi GitHub Pages.
+- Publikasi belum diminta; tidak ada URL demo yang diklaim.
+
+## Tahap 10 — Pengujian fungsional dan algoritma
+
+**Tanggal:** 2026-12-14
+**Status:** DONE
+
+### File dibuat/diubah
+- `docs/test_plan.md` — test plan dengan ID, tujuan, prasyarat, input, expected, actual, PASS/FAIL/NOT RUN; ringkasan bukti; kasus batas; pemeriksaan formula; cacat/keterbatasan.
+- `docs/logs/stage10_clean_build.log` — bukti clean build C++17 `-Wall -Wextra -pedantic`.
+- `docs/logs/stage10_tests.log` — bukti `make test` (6 binary, 340 PASS, 0 FAIL).
+- `docs/logs/stage10_asan.log` — bukti `make test-asan` (6 binary, 340 PASS, 0 FAIL, tanpa laporan ASan/UBSan).
+- `docs/logs/stage10_e2e_cli.log` — E2E CLI normal (menu invalid, CRUD, cari found/not-found, hitung skor, ranking+trace, riwayat, save/load, pointer, keluar).
+- `docs/logs/stage10_empty_cli.log` — E2E list kosong/missing file (load gagal, menu kosong aman).
+- `docs/logs/stage10_eof_cli.log` — E2E EOF saat input tambah (exit bersih).
+- `docs/logs/stage10_dataset_checks.log` — pemeriksaan 30 record: unik, kategori/rentang, nilai M1/M2/S kunci, ranking, tie-break.
+- `docs/logs/stage10_invalid_cases.log` — 15 kasus invalid/incomplete tambahan (semua ditolak, NOSCORE).
+- `docs/logs/stage10_extra_cases.log` — tie final score/ID, duplikat append, save kosong, load missing, CSV field kurang, kategori tak dikenal.
+- `tests/fixtures/stage10_extra_cases.csv` — fixture kasus invalid/incomplete tambahan (kecil, bukan dataset uji penuh).
+- `PROGRESS.md` — pembaruan status tahap 10.
+
+### Perintah yang dijalankan dan hasil aktual
+| Perintah | Hasil |
+|---|---|
+| `make clean && make build` | Exit 0, build `app` tanpa warning. **PASS**. |
+| `make clean && make test` | 6 binary; **84+25+52+55+41+83 = 340 PASS, 0 FAIL**. **PASS**. |
+| `make clean && make test-asan` | 6 binary dengan ASan+UBSan; **340 PASS, 0 FAIL**; tanpa laporan sanitizer. **PASS**. |
+| `python3 /tmp/opencode/run_e2e.py` (3 skenario CLI) | Normal/empty/eof exit 0. **PASS**. |
+| `g++ ... /tmp/opencode/stage10_checks.cpp ... && ./stage10_checks` | Dataset 30 load OK, 30 ID unik, 4/4 kategori hadir, rentang valid, skor/ranking sesuai. **PASS**. |
+| `g++ ... /tmp/opencode/stage10_invalid_cases.cpp ...` | 15 kasus invalid/incomplete: load OK, final=0, semua NOSCORE dengan alasan. **PASS**. |
+| `g++ ... /tmp/opencode/stage10_extra2.cpp ...` | Tie S/M1/ID, duplikat ditolak, save kosong ditolak, load missing ditolak, CSV field kurang/kategori tak dikenal ditolak. **PASS**. |
+| `grep 'std::sort\|std::find\|std::list\|std::stack' src tests` | Tidak ada kecocokan. **PASS**. |
+| `make clean` | Binary build/test dihapus setelah pengujian. |
+
+### Cakupan yang diperiksa
+- CRUD, validasi menu/input, ID unik, pencarian ID/kategori, hitung M1/M2/S, ranking final, stack riwayat/undo, save/load transactional.
+- Dataset: tepat 30 record, 30 ID unik, semua VALID, kategori jenis 4/4 dan karakteristik 4/4 hadir, rentang kontaminasi 0–100, bahaya 0–4, potensi 0–100, volume 1–500.
+- Nilai kunci: K03-001 82.90/33.95/58.43; K03-002 100.00/35.20/67.60; K03-003 18.50/45.00/31.75; K03-004 9.00/40.00/24.50. Ranking #1 K03-002, #30 K03-009.
+- Kasus batas: kosong, duplikat, tidak ditemukan, nilai batas, invalid, incomplete, tie (S sama -> M1 desc; M1 sama -> ID asc), EOF.
+- Call Stack runtime trace tampil pada ranking. Pointer/linked list/stack manual terverifikasi oleh test+ASan.
+- Kategori B3/berbahaya hanya label simulasi; tidak ada instruksi penanganan B3.
+
+### Masalah tersisa
+- `web/` belum ada; pengujian demo web dan `TEST_PARITY.md` **NOT RUN/BLOCKED oleh ketergantungan tahap web** (belum dibuat).
+- Keterbatasan lama tetap: save metadata seed=42; load manual tidak memaksa 30 record kecuali opsi; `statusReason` lama pada record terskor tidak dibersihkan otomatis (tidak berdampak dataset all-VALID); riwayat tidak persisten.
+- Token `UNKNOWN` diperlakukan sebagai missing oleh validator (`DATA_INCOMPLETE`), bukan "kategori tak dikenal"; kategori tak dikenal nyata tetap `INVALID` (terbukti oleh `SAMPAH_CAMPUR`). Tidak diubah pada tahap pengujian agar tidak mengubah perilaku tanpa keputusan spesifikasi.
+- Render Mermaid `NOT RUN` (mmdc tidak tersedia).
+
+### Status publikasi/Git
+- Tidak ada `git add`, `commit`, atau `push` pada tahap ini.
+- Tidak ada perubahan visibility atau aktivasi GitHub Pages.
+- Publikasi belum diminta; tidak ada URL demo yang diklaim.
+
+## Tahap 11 — Validasi data, statistik, dan sensitivitas
+
+**Tanggal:** 2026-12-14
+**Status:** DONE
+
+### File dibuat/diubah
+- `tools/validate_dataset.cpp` — validator C++17 (header, 30 record, ID unik, status/rentang/kategori, statistik deskriptif, cek normalisasi max==min, outlier IQR, hubungan deskriptif, sensitivitas bobot WHAT-IF).
+- `docs/validation_report.md` — laporan hasil aktual, temuan, keterbatasan, rekomendasi.
+- `docs/logs/stage11_validation.log` — log eksekusi validator.
+- `PROGRESS.md` — pembaruan status tahap 11.
+
+### Perintah yang dijalankan dan hasil aktual
+| Perintah | Hasil |
+|---|---|
+| `g++ -std=c++17 -Wall -Wextra -pedantic -Isrc tools/validate_dataset.cpp src/model.cpp src/validation.cpp src/linked_list.cpp src/csv_loader.cpp src/activity_stack.cpp src/algorithms.cpp src/ranking.cpp src/m1.cpp src/m2.cpp src/scoring.cpp -o /tmp/opencode/validate_dataset` | Exit 0. **PASS**. |
+| `/tmp/opencode/validate_dataset` (output ke `docs/logs/stage11_validation.log`) | Exit 0. Semua cek utama PASS. **PASS**. |
+
+### Cakupan yang diperiksa
+- Header/count/load strict: 30 record, load OK, 30 ID unik.
+- Status/kualitas: VALID=30, DATA_INCOMPLETE=0, INVALID=0, out-of-range=0, kategori tak dikenal=0.
+- Statistik deskriptif: kontaminasi/bahaya/potensi/volume + ringkasan skor M1/M2/S (n=30).
+- Normalisasi: COST/BENEFIT contoh benar; `max==min` = 50.00; tanpa pembagian nol.
+- Outlier/unit: rentang dalam batas; volume IQR outlier=3 (masih valid, dicatat sebagai sebaran sintetis).
+- Hubungan variabel: rata-rata per jenis dan korelasi kontaminasi-potensi -0.87; ditandai sebagai deskriptif sintetis, bukan kausal/empiris.
+- Sensitivitas WHAT-IF: 4 skenario; ranking berubah 16–22/30; baseline bobot tidak diubah.
+- Konsistensi turunan: M1/M2/S cocok formula (inkonsistensi 0).
+
+### Masalah tersisa
+- `web/` belum ada; parity web-vs-C++ **NOT RUN**.
+- Build/test aplikasi C++17 tidak dijalankan ulang pada tahap 11 karena tidak ada perubahan source aplikasi (bukti terakhir tahap 10 PASS).
+- Keterbatasan data sintetis tetap berlaku (bukan bukti empiris/kausal/keselamatan/kebijakan).
+
+### Status publikasi/Git
+- Tidak ada `git add`, `commit`, atau `push` pada tahap ini.
+- Tidak ada perubahan visibility atau aktivasi GitHub Pages.
+- Publikasi belum diminta; tidak ada URL demo yang diklaim.
+
+## Tahap 12 — Dokumentasi, demo, dan audit final
+
+**Tanggal:** 2026-12-15
+**Status:** IN_PROGRESS
+
+### File dibuat/diubah
+- `README.md` — tujuan, fitur, kebutuhan C++17, build/run di Codespaces, struktur folder, penggunaan dataset, demo web, dan troubleshooting.
+- `docs/technical_report.md`, `docs/demo_guide.md`, `docs/rps_mapping.md`, `docs/final_audit.md`, `docs/test_plan.md`, `docs/validation_report.md` — laporan teknis, panduan demo 8–12 menit, pemetaan RPS, audit final, rencana uji, dan laporan validasi.
+- `TEST_PARITY.md`, `WEB_DEMO_URL.txt`, `.gitignore` — dokumentasi parity 11 test vector, status URL demo (`NOT VERIFIED`), dan aturan ignore git.
+- `web/index.html`, `web/style.css`, `web/app.js` serta `docs/index.html`, `docs/style.css`, `docs/app.js` — demo web statis dan salinan publikasi `/docs`.
+- `tools/parity_check.cpp`, `tools/parity_check.js`, `tools/check_web_ids.js`, `tools/validate_dataset.cpp`, `tests/parity_check.cpp`, `tests/test_stack_csv.cpp`, `tests/fixtures/stage10_extra_cases.csv` — alat uji parity, validasi DOM/aset web, validasi dataset, dan pengujian stack/CSV.
+- `src/activity_stack.*`, `src/csv_loader.*`, `src/main.cpp`, `Makefile` — Stack LIFO, CSV save/load, aplikasi console final, dan target build/test.
+- `docs/logs/stage09_*.log`, `docs/logs/stage10_*.log`, `docs/logs/stage11_validation.log`, `docs/logs/stage12_*.log` — bukti log eksekusi dan audit.
+
+### Perintah yang dijalankan dan hasil aktual
+| Perintah | Hasil |
+|---|---|
+| `git remote -v && git status && gh auth status` | Remote `origin` ke `kieranasha/Pengelolaan-dan-Pemilahan-Sampah`; akun `kieranasha` terautentikasi; working tree memiliki perubahan dan file baru. **PASS**. |
+| `make clean && make build && make test && make test-asan` (`stage12_final_*.log`) | Clean build `EXIT=0`; unit/integrasi test dan ASan/UBSan berjalan tanpa error memori/UB. **PASS**. |
+| E2E CLI (`stage12_e2e_cli.log`) & validasi dataset (`stage12_validation.log`) | 30 record `VALID` unik; M1 `30/30`, M2 `30/30`, skor akhir `S` `30/30`. **PASS**. |
+| Parity C++ vs Web (`stage12_parity_*.log`, `stage12_web_check.log`) | `node --check web/app.js` `EXIT=0`; `check_web_ids.js` `EXIT=0` (0 missing ID/asset, 0 external asset); `diff_exit=0` pada 11 test vector. **PASS**. |
+| Audit secret & free-tier (`stage12_secret_audit.log`, `stage12_free_tier_audit.log`) | `matches=0` untuk token/kredensial/file env; `0` file Python, `0` panggilan jaringan runtime web, `0` aset eksternal. **PASS**. |
+
+### Masalah tersisa
+- Publikasi GitHub Pages dari `/docs` belum dijalankan dan `WEB_DEMO_URL.txt` masih `NOT VERIFIED` karena menunggu persetujuan eksplisit sebelum `git add`/`commit`/`push` dan aktivasi Pages.
+
+### Status publikasi/Git
+- Persetujuan eksplisit publikasi: `BELUM` (menunggu konfirmasi sebelum `git add`, `commit`, `push`, ubah visibility, atau aktifkan Pages).
+- Commit & push (tanpa force-push): `NOT RUN`.
+- GitHub Pages (`/docs`) & verifikasi URL tanpa login: `NOT VERIFIED`.
+- `WEB_DEMO_URL.txt`: `NOT VERIFIED`.

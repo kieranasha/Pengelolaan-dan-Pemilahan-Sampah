@@ -1,0 +1,367 @@
+# Stage 12 ASan/UBSan (final source; rerun)
+$ make test-asan
+g++ -std=c++17 -Wall -Wextra -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc tests/test_linked_list.cpp src/model.cpp src/validation.cpp src/linked_list.cpp src/csv_loader.cpp src/activity_stack.cpp src/algorithms.cpp src/ranking.cpp src/m1.cpp src/m2.cpp src/scoring.cpp -o test_linked_list_asan
+g++ -std=c++17 -Wall -Wextra -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc tests/test_algorithms.cpp src/model.cpp src/validation.cpp src/linked_list.cpp src/csv_loader.cpp src/activity_stack.cpp src/algorithms.cpp src/ranking.cpp src/m1.cpp src/m2.cpp src/scoring.cpp -o test_algorithms_asan
+g++ -std=c++17 -Wall -Wextra -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc tests/test_m1.cpp src/model.cpp src/validation.cpp src/linked_list.cpp src/csv_loader.cpp src/activity_stack.cpp src/algorithms.cpp src/ranking.cpp src/m1.cpp src/m2.cpp src/scoring.cpp -o test_m1_asan
+g++ -std=c++17 -Wall -Wextra -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc tests/test_m2.cpp src/model.cpp src/validation.cpp src/linked_list.cpp src/csv_loader.cpp src/activity_stack.cpp src/algorithms.cpp src/ranking.cpp src/m1.cpp src/m2.cpp src/scoring.cpp -o test_m2_asan
+g++ -std=c++17 -Wall -Wextra -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc tests/test_scoring.cpp src/model.cpp src/validation.cpp src/linked_list.cpp src/csv_loader.cpp src/activity_stack.cpp src/algorithms.cpp src/ranking.cpp src/m1.cpp src/m2.cpp src/scoring.cpp -o test_scoring_asan
+g++ -std=c++17 -Wall -Wextra -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc tests/test_stack_csv.cpp src/model.cpp src/validation.cpp src/linked_list.cpp src/csv_loader.cpp src/activity_stack.cpp src/algorithms.cpp src/ranking.cpp src/m1.cpp src/m2.cpp src/scoring.cpp -o test_stack_csv_asan
+./test_linked_list_asan
+PASS kosong: empty true
+PASS kosong: count 0
+PASS kosong: head null
+PASS kosong: find null
+PASS kosong: update gagal
+PASS kosong: delete gagal
+PASS satu: append berhasil
+PASS satu: count 1
+PASS satu: empty false
+PASS satu: find A
+PASS satu: next null
+PASS satu: contains A
+PASS satu: tidak contains B
+PASS banyak: append A
+PASS banyak: append B
+PASS banyak: append C
+PASS banyak: count 3
+PASS banyak: urutan A-B-C
+PASS banyak: head A
+PASS banyak: head->next B
+PASS duplikat: append ditolak
+PASS duplikat: pesan error
+PASS duplikat: count tetap 3
+PASS ubah: A berhasil
+PASS ubah: data A berubah
+PASS ubah: ID tidak ditemukan ditolak
+PASS ubah: pesan tidak ditemukan
+PASS ubah: ID duplikat ditolak
+PASS ubah: pesan duplikat
+PASS ubah: A tetap ada setelah duplikat
+PASS ubah: ID kosong ditolak
+PASS ubah: pesan ID kosong
+PASS hapus: head A
+PASS hapus: count 2 setelah head
+PASS hapus: head menjadi B
+PASS hapus: A hilang
+PASS hapus: tengah B
+PASS hapus: count 1 setelah tengah
+PASS hapus: head menjadi C
+PASS hapus: tail C
+PASS hapus: list kosong setelah tail
+PASS hapus: C sudah tidak ada
+PASS clear: list kosong
+PASS move: sumber kosong
+PASS move: tujuan berisi data
+PASS move assignment: sumber kosong
+PASS move assignment: data lama diganti
+PASS swap: kiri berisi R
+PASS swap: kanan berisi L
+PASS validasi: record valid
+PASS validasi: nilai kontaminasi tersimpan
+PASS validasi: data kosong menjadi DATA_INCOMPLETE
+PASS validasi: data kosong bukan 0
+PASS validasi: di luar rentang menjadi INVALID
+PASS validasi: nilai invalid tetap terlihat
+PASS validasi: kategori tak dikenal INVALID
+PASS validasi: gagal parse tidak storable
+PASS validasi: ID kosong tidak storable
+PASS dataset: load berhasil
+PASS dataset: recordsLoaded 30
+PASS dataset: count 30
+PASS dataset: head K03-001
+PASS dataset: semua status VALID
+PASS dataset: K03-002 dapat ditemukan
+PASS dataset: ID tidak ada mengembalikan null
+PASS parse error: load gagal
+PASS parse error: nomor baris 3
+PASS parse error: pesan memuat baris 3
+PASS parse error: data lama utuh
+PASS duplikat file: load gagal
+PASS duplikat file: baris 3
+PASS duplikat file: data lama utuh
+PASS strict non-valid: load gagal
+PASS strict non-valid: baris 2
+PASS strict non-valid: data lama utuh
+PASS lenient: load berhasil
+PASS lenient: count 2
+PASS lenient: F101 INVALID
+PASS lenient: F102 DATA_INCOMPLETE
+PASS file tidak ada: load gagal
+PASS file tidak ada: pesan error
+PASS jumlah salah: load gagal
+PASS jumlah salah: pesan error
+PASS jumlah salah: target tetap kosong
+
+Ringkasan: 84 pemeriksaan, 0 gagal
+./test_algorithms_asan
+PASS kosong: sort aman
+PASS kosong: search ID null
+PASS kosong: search jenis null
+PASS kosong: ranking kosong
+PASS kosong: call trace tetap tercatat
+PASS satu: urutan tetap
+PASS satu: skor tetap
+PASS terbalik: skor menurun C-B-A
+PASS terbalik: seluruh record ikut tertukar
+PASS seri: S turun, M1 turun, ID naik
+PASS komparator: M1 lebih rendah tidak mendahului
+PASS komparator: ID lebih kecil mendahului
+PASS non-valid: tetap di bawah record VALID
+PASS search ID: B ditemukan
+PASS search ID: Z tidak ditemukan
+PASS search jenis: ORGANIK pertama A
+PASS search jenis: B3 tidak ditemukan
+PASS search const: ID C ditemukan
+PASS search const: RESIDU B ditemukan
+PASS call stack: semua frame tercatat
+PASS call stack: urutan masuk/keluar bersarang
+PASS call stack: ranking tersortir setelah build
+PASS call stack: trace dapat dimatikan
+PASS buildRanking: hanya menghitung VALID
+PASS buildRanking: VALID tersortir, invalid di bawah
+
+Ringkasan: 25 pemeriksaan, 0 gagal
+./test_m1_asan
+PASS bobot M1 tetap 50/30/20 dan berjumlah 100
+PASS jenis ORGANIK = 100
+PASS jenis ANORGANIK_DAUR_ULANG = 75
+PASS jenis RESIDU = 25
+PASS jenis B3 = 0
+PASS jenis tak dikenal ditolak tanpa skor default
+PASS karakteristik MUDAH_TERURAI = 100
+PASS karakteristik DAPAT_DIDAUR_ULANG = 80
+PASS karakteristik RESIDU = 30
+PASS karakteristik BERBAHAYA = 0
+PASS karakteristik SULIT_TERURAI ditolak tanpa skor default
+PASS karakteristik tak dikenal ditolak tanpa skor default
+PASS COST kontaminasi minimum = 100
+PASS COST kontaminasi maksimum = 0
+PASS COST kontaminasi tengah = 50
+PASS COST kontaminasi 25 dari 0..100 = 75
+PASS COST max == min = 50
+PASS COST menyimpan presisi internal tanpa pembulatan
+PASS M1 manual status OK
+PASS M1 manual jenis = 100
+PASS M1 manual kontaminasi = 50
+PASS M1 manual karakteristik = 30
+PASS M1 manual total = 71.00
+PASS M1 batas ORGANIK/0/MUDAH = 100.00
+PASS M1 batas RESIDU/100/RESIDU = 18.50
+PASS M1 batas B3/70/BERBAHAYA = 9.00
+PASS M1 menolak status bukan VALID
+PASS M1 menolak field kontaminasi kosong
+PASS M1 menolak jenis tak dikenal
+PASS M1 menolak karakteristik tak dikenal
+PASS batch M1 kosong aman
+PASS append SAMA-1
+PASS append SAMA-2
+PASS batch M1 dua record terhitung
+PASS batch M1 rentang min == max
+PASS batch M1 min == max memberi COST 50 dan M1 85.00
+PASS append OK-1
+PASS append UNKNOWN-1
+PASS append MISSING-1
+PASS batch M1 menghitung yang valid dan menolak yang tidak bisa diskor
+PASS batch M1 mencatat kesalahan pertama
+PASS batch M1 record valid tetap terhitung
+PASS batch M1 kategori tak dikenal menjadi INVALID tanpa skor
+PASS batch M1 field kosong menjadi DATA_INCOMPLETE tanpa skor
+PASS dataset 30 record dimuat untuk M1
+PASS batch M1 menghitung 30/30 record dataset
+PASS batch M1 dataset memakai rentang kontaminasi 0..100
+PASS M1 K03-001 = 82.90
+PASS M1 K03-002 = 100.00
+PASS M1 K03-003 = 18.50
+PASS M1 K03-004 = 9.00
+PASS batch M1 dapat dihitung ulang secara stabil
+
+M1 checks: 52, failures: 0
+./test_m2_asan
+PASS bobot M2 tetap 40/35/25 dan berjumlah 100
+PASS bahaya level 0 = 0
+PASS bahaya level 1 = 25
+PASS bahaya level 2 = 50
+PASS bahaya level 3 = 75
+PASS bahaya level 4 = 100
+PASS bahaya level -1 ditolak tanpa skor default
+PASS bahaya level 5 ditolak tanpa skor default
+PASS BENEFIT nilai minimum = 0
+PASS BENEFIT nilai tengah = 50
+PASS BENEFIT nilai maksimum = 100
+PASS BENEFIT max == min = 50
+PASS BENEFIT menyimpan presisi internal tanpa pembulatan
+PASS M2 manual status OK
+PASS M2 manual bahaya = 75
+PASS M2 manual daur ulang = 75
+PASS M2 manual volume = 50
+PASS M2 manual total = 68.75
+PASS M2 batas bahaya 0/potensi 0/volume 1 = 0.00
+PASS M2 batas bahaya 4/potensi 100/volume 500 = 100.00
+PASS M2 menolak status bukan VALID
+PASS M2 menolak tingkat bahaya kosong
+PASS M2 menolak potensi daur ulang kosong
+PASS M2 menolak volume kosong
+PASS M2 menolak bahaya -1
+PASS M2 menolak bahaya 5
+PASS M2 menolak potensi -1
+PASS M2 menolak potensi 101
+PASS M2 menolak potensi NaN
+PASS M2 menolak volume 0
+PASS M2 menolak volume 501
+PASS M2 menolak volume tak hingga
+PASS batch M2 kosong aman
+PASS append SAMA-1
+PASS append SAMA-2
+PASS batch M2 dua record terhitung
+PASS batch M2 rentang potensi/volume min == max
+PASS batch M2 max == min memberi semua skor 50 dan M2 50.00
+PASS append OK-1
+PASS append MISSING-1
+PASS append INVALID-1
+PASS batch M2 menghitung yang valid dan menolak yang tidak bisa diskor
+PASS batch M2 mencatat kesalahan pertama
+PASS batch M2 record valid tetap terhitung
+PASS batch M2 field kosong menjadi DATA_INCOMPLETE tanpa skor
+PASS batch M2 nilai invalid menjadi INVALID tanpa skor
+PASS dataset 30 record dimuat untuk M2
+PASS batch M2 menghitung 30/30 record dataset
+PASS batch M2 dataset memakai rentang potensi 0..100 dan volume 1..500
+PASS M2 K03-001 = 33.95
+PASS M2 K03-002 = 35.20
+PASS M2 K03-003 = 45.00
+PASS M2 K03-004 = 40.00
+PASS batch M2 tidak menghapus hasil M1
+PASS batch M2 dapat dihitung ulang secara stabil
+
+M2 checks: 55, failures: 0
+./test_scoring_asan
+PASS bobot skor akhir 50/50 dan berjumlah 100
+PASS S K03-001 sesuai 0.50*M1 + 0.50*M2
+PASS S bukan penjumlahan mentah M1+M2
+PASS S simetris untuk bobot 50/50
+PASS VALID + M1 + M2 layak mendapat S
+PASS layak belum berarti S sudah disimpan
+PASS VALID + scored masuk ranking
+PASS status non-VALID tidak layak dan tidak masuk ranking
+PASS list kosong: skor akhir aman
+PASS list kosong: ranking kosong
+PASS append ONE
+PASS satu record: S dihitung 1/1
+PASS satu record: max == min memberi M1=85, M2=50, S=67.5
+PASS dataset 30 record dimuat untuk skor akhir
+PASS skor akhir dataset 30/30 VALID
+PASS M1 dan M2 masing-masing 30/30 sebelum S
+PASS S K03-001 = 58.43
+PASS S K03-002 = 67.60
+PASS S K03-003 = 31.75
+PASS S K03-004 = 24.50
+PASS ranking final dataset berisi 30 record VALID
+PASS ranking final menampilkan urutan ke-30
+PASS dataset all-VALID tidak punya record eksklusi
+PASS skor akhir dapat dihitung ulang secara stabil
+PASS append K03-101
+PASS append K03-102
+PASS append K03-103
+PASS append K03-104
+PASS append K03-105
+PASS append K03-106
+PASS hanya record VALID lengkap yang mendapat S
+PASS dua record VALID lengkap mendapat skor akhir
+PASS kontaminasi kosong: DATA_INCOMPLETE tanpa S
+PASS record INVALID tetap tanpa S
+PASS record DATA_INCOMPLETE tetap tanpa S
+PASS bahaya di luar rentang ditolak M2 tanpa S
+PASS ranking menampilkan alasan DATA_INCOMPLETE
+PASS ranking menampilkan alasan INVALID
+PASS append K03-201
+PASS VALID belum diskor tidak ditampilkan sebagai ranking
+PASS ranking menjelaskan skor akhir belum tersedia
+
+Scoring checks: 41, failures: 0
+./test_stack_csv_asan
+PASS stack kosong: isEmpty
+PASS stack kosong: tidak penuh
+PASS stack kosong: size 0
+PASS stack kosong: kapasitas 100
+PASS stack kosong: peek null
+PASS stack kosong: fromTop null
+PASS stack kosong: pop underflow
+PASS stack: push A
+PASS stack: push B
+PASS stack: push C
+PASS stack: size 3
+PASS stack: tidak kosong
+PASS stack: peek C teratas
+PASS stack: fromTop 0 C
+PASS stack: fromTop 1 B
+PASS stack: fromTop 2 A
+PASS stack: fromTop 3 null
+PASS stack: pop C LIFO
+PASS stack: pop B LIFO
+PASS stack: pop A LIFO
+PASS stack: kosong setelah pop
+PASS stack: pop underflow setelah kosong
+PASS stack: penuh pada kapasitas 100
+PASS stack: size kapasitas
+PASS stack: push ke-101 overflow ditolak
+PASS stack: data teratas tetap setelah overflow
+PASS stack: pop setelah overflow
+PASS stack: tidak penuh setelah pop
+PASS stack: push lagi setelah ada ruang
+PASS stack: clear mengosongkan
+PASS append K03-901
+PASS append K03-902
+PASS append ID,1"2 BARIS-2
+PASS round-trip: save berhasil
+PASS round-trip: 3 record ditulis
+PASS round-trip: header konsisten
+PASS round-trip: escaping koma, kutip, dan newline
+PASS round-trip: load berhasil
+PASS round-trip: jumlah record sama
+PASS round-trip: ukuran vektor sama
+PASS round-trip: seluruh field sama tanpa pembulatan
+PASS round-trip: ID dengan karakter khusus ditemukan
+PASS round-trip: file sementara dibersihkan
+PASS append K03-910
+PASS atomic: save awal berhasil
+PASS append K03-911
+PASS atomic: save dengan record INVALID ditolak
+PASS atomic: pesan menolak record non-VALID
+PASS atomic: pesan menyebut ID bermasalah
+PASS atomic: tidak ada record ditulis
+PASS atomic: file target lama tetap utuh
+PASS atomic: record lama masih ada
+PASS save kosong: ditolak
+PASS save kosong: pesan jelas
+PASS append K03-912
+PASS save error tulis: ditolak
+PASS save error tulis: pesan jelas
+PASS append TETAP
+PASS load tidak ada: gagal
+PASS load tidak ada: pesan jelas
+PASS load tidak ada: data lama utuh
+PASS fixture kosong: dibuat
+PASS load kosong: gagal
+PASS load kosong: pesan jelas
+PASS load kosong: data lama utuh
+PASS fixture header: dibuat
+PASS load header salah: gagal
+PASS load header salah: baris 1
+PASS load header salah: data lama utuh
+PASS fixture kutip: dibuat
+PASS load kutip tidak ditutup: gagal
+PASS load kutip tidak ditutup: baris 2
+PASS load kutip tidak ditutup: pesan jelas
+PASS load kutip tidak ditutup: data lama utuh
+PASS load field kurang: gagal
+PASS load field kurang: baris 3
+PASS load field kurang: data lama utuh
+PASS load duplikat: gagal
+PASS load duplikat: baris 3
+PASS load duplikat: data lama utuh
+PASS load non-VALID: gagal
+PASS load non-VALID: baris 2
+PASS load non-VALID: data lama utuh
+
+Checks: 83, failures: 0
+EXIT=0

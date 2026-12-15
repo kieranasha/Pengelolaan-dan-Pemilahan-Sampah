@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K03 - Demo Pemilahan Sampah</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">K03 • Simulasi UAS (Data Sintetis)</p>
+    <h1>Pengelolaan dan Pemilahan Sampah</h1>
+    <p class="sub">Demo web statis (HTML/CSS/JS) untuk uji perilaku inti. Implementasi algoritma utama tetap C++17 console. Bukan kebijakan/standar keselamatan nyata.</p>
+  </header>
+
+  <main class="container">
+    <section class="card notice">
+      <strong>Batasan:</strong> GitHub Pages hanya file statis; browser menjalankan JavaScript, bukan binary C++17. Rumus/bobot mengikuti spesifikasi C++17. Label B3/berbahaya hanya simulasi administratif — <strong>tidak ada instruksi penanganan limbah berbahaya</strong>.
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Dataset (30 record sintetis)</h2>
+        <div class="actions">
+          <button id="btnLoad">Muat dataset default (30)</button>
+          <button id="btnScore" class="primary">Hitung M1/M2/S + Ranking</button>
+          <button id="btnReset">Reset ke data awal</button>
+        </div>
+        <p id="datasetInfo" class="muted"></p>
+        <div class="row">
+          <label>Cari ID (Linear Search)
+            <input id="searchId" placeholder="mis. K03-002">
+          </label>
+          <button id="btnSearchId">Cari ID</button>
+        </div>
+        <div class="row">
+          <label>Cari Jenis Sampah (Linear Search)
+            <select id="searchJenis">
+              <option value="">-- pilih --</option>
+              <option>ORGANIK</option>
+              <option>ANORGANIK_DAUR_ULANG</option>
+              <option>RESIDU</option>
+              <option>B3</option>
+            </select>
+          </label>
+          <button id="btnSearchJenis">Cari Jenis</button>
+        </div>
+        <div id="searchResult" class="result muted"></div>
+      </div>
+
+      <div class="card">
+        <h2>Tambah / Uji Validasi Record</h2>
+        <form id="formAdd" class="form">
+          <label>ID <input name="id" required placeholder="K03-031"></label>
+          <label>Jenis sampah
+            <select name="jenis_sampah">
+              <option>ORGANIK</option>
+              <option>ANORGANIK_DAUR_ULANG</option>
+              <option>RESIDU</option>
+              <option>B3</option>
+              <option value="UNKNOWN">UNKNOWN (uji incomplete)</option>
+              <option value="SAMPAH_CAMPUR">SAMPAH_CAMPUR (uji invalid)</option>
+              <option value="">(kosong/ uji incomplete)</option>
+            </select>
+          </label>
+          <label>Kontaminasi % (0-100, COST) <input name="kontaminasi_persen" type="text" placeholder="25"></label>
+          <label>Karakteristik material
+            <select name="karakteristik_material">
+              <option>MUDAH_TERURAI</option>
+              <option>DAPAT_DIDAUR_ULANG</option>
+              <option>RESIDU</option>
+              <option>BERBAHAYA</option>
+              <option value="SULIT_TERURAI">SULIT_TERURAI (uji invalid)</option>
+              <option value="">(kosong/ uji incomplete)</option>
+            </select>
+          </label>
+          <label>Tingkat bahaya (0-4) <input name="tingkat_bahaya" type="text" placeholder="1"></label>
+          <label>Potensi daur ulang % (0-100) <input name="potensi_daur_ulang_persen" type="text" placeholder="50"></label>
+          <label>Volume kg/hari (>0) <input name="volume_kg_per_hari" type="text" placeholder="10"></label>
+          <div class="actions">
+            <button type="submit" class="primary">Tambah record</button>
+          </div>
+        </form>
+        <div id="formMsg" class="result muted"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Tabel Data (semua record)</h2>
+      <p class="muted">Status DATA_INCOMPLETE/INVALID ditampilkan dan <strong>tidak dihitung / tidak masuk ranking</strong>.</p>
+      <div class="table-wrap">
+        <table id="dataTable">
+          <thead>
+            <tr>
+              <th>#</th><th>ID</th><th>Jenis</th><th>Kontam.%</th><th>Karakteristik</th><th>Bahaya</th><th>Potensi%</th><th>Volume</th><th>Status</th><th>M1</th><th>M2</th><th>S</th><th>Alasan</th><th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Ranking Final (hanya VALID)</h2>
+      <p class="muted">Selection Sort manual (JS) dengan tie-break: S desc, M1 desc, ID asc. Rumus: S = 0.50*M1 + 0.50*M2.</p>
+      <div id="rankingSummary" class="result muted">Belum dihitung.</div>
+      <div class="table-wrap">
+        <table id="rankTable">
+          <thead>
+            <tr><th>Peringkat</th><th>ID</th><th>Jenis</th><th>M1</th><th>M2</th><th>S</th><th>Status</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Record Tidak Masuk Ranking</h2>
+      <div id="excluded" class="result muted">Tidak ada (atau belum dihitung).</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>K03 Pengelolaan dan Pemilahan Sampah — Demo statis. Data sintetis/fiktif. Tidak ada data pribadi/secret.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

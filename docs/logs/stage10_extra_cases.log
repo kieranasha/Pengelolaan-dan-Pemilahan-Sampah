@@ -1,0 +1,13 @@
+tie calc final=3
+BEFORE A S=51.25 M1=85
+BEFORE C S=63.75 M1=85
+BEFORE B S=51.25 M1=85
+AFTER C S=63.75 M1=85
+AFTER A S=51.25 M1=85
+AFTER B S=51.25 M1=85
+dup append1=1 append2=0 err=ID duplikat: DUP count=1
+save empty ok=0 err=tidak ada data untuk disimpan
+load missing ok=0 err=tidak dapat membuka file: /tmp/opencode/does_not_exist.csv
+badcols ok=0 line=2 err=baris 2: jumlah field 4, seharusnya 9
+badcat strict ok=0 line=2 err=baris 2: status DATA_INCOMPLETE: jenis_sampah kosong
+badcat strict ok=0 line=2 err=baris 2: status INVALID: jenis_sampah tidak dikenal

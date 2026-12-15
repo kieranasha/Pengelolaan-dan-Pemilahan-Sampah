@@ -1,0 +1,85 @@
+PASS stack kosong: isEmpty
+PASS stack kosong: tidak penuh
+PASS stack kosong: size 0
+PASS stack kosong: kapasitas 100
+PASS stack kosong: peek null
+PASS stack kosong: fromTop null
+PASS stack kosong: pop underflow
+PASS stack: push A
+PASS stack: push B
+PASS stack: push C
+PASS stack: size 3
+PASS stack: tidak kosong
+PASS stack: peek C teratas
+PASS stack: fromTop 0 C
+PASS stack: fromTop 1 B
+PASS stack: fromTop 2 A
+PASS stack: fromTop 3 null
+PASS stack: pop C LIFO
+PASS stack: pop B LIFO
+PASS stack: pop A LIFO
+PASS stack: kosong setelah pop
+PASS stack: pop underflow setelah kosong
+PASS stack: penuh pada kapasitas 100
+PASS stack: size kapasitas
+PASS stack: push ke-101 overflow ditolak
+PASS stack: data teratas tetap setelah overflow
+PASS stack: pop setelah overflow
+PASS stack: tidak penuh setelah pop
+PASS stack: push lagi setelah ada ruang
+PASS stack: clear mengosongkan
+PASS append K03-901
+PASS append K03-902
+PASS append ID,1"2 BARIS-2
+PASS round-trip: save berhasil
+PASS round-trip: 3 record ditulis
+PASS round-trip: header konsisten
+PASS round-trip: escaping koma, kutip, dan newline
+PASS round-trip: load berhasil
+PASS round-trip: jumlah record sama
+PASS round-trip: ukuran vektor sama
+PASS round-trip: seluruh field sama tanpa pembulatan
+PASS round-trip: ID dengan karakter khusus ditemukan
+PASS round-trip: file sementara dibersihkan
+PASS append K03-910
+PASS atomic: save awal berhasil
+PASS append K03-911
+PASS atomic: save dengan record INVALID ditolak
+PASS atomic: pesan menolak record non-VALID
+PASS atomic: pesan menyebut ID bermasalah
+PASS atomic: tidak ada record ditulis
+PASS atomic: file target lama tetap utuh
+PASS atomic: record lama masih ada
+PASS save kosong: ditolak
+PASS save kosong: pesan jelas
+PASS append K03-912
+PASS save error tulis: ditolak
+PASS save error tulis: pesan jelas
+PASS append TETAP
+PASS load tidak ada: gagal
+PASS load tidak ada: pesan jelas
+PASS load tidak ada: data lama utuh
+PASS fixture kosong: dibuat
+PASS load kosong: gagal
+PASS load kosong: pesan jelas
+PASS load kosong: data lama utuh
+PASS fixture header: dibuat
+PASS load header salah: gagal
+PASS load header salah: baris 1
+PASS load header salah: data lama utuh
+PASS fixture kutip: dibuat
+PASS load kutip tidak ditutup: gagal
+PASS load kutip tidak ditutup: baris 2
+PASS load kutip tidak ditutup: pesan jelas
+PASS load kutip tidak ditutup: data lama utuh
+PASS load field kurang: gagal
+PASS load field kurang: baris 3
+PASS load field kurang: data lama utuh
+PASS load duplikat: gagal
+PASS load duplikat: baris 3
+PASS load duplikat: data lama utuh
+PASS load non-VALID: gagal
+PASS load non-VALID: baris 2
+PASS load non-VALID: data lama utuh
+
+Checks: 83, failures: 0

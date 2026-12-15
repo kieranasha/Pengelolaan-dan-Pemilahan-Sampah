@@ -1,0 +1,105 @@
+=== VALIDASI DATASET K03 ===
+File: data/dataset_synthetic.csv
+
+[HEADER] PASS
+[JUMLAH_BARIS_DATA] 30 (harus 30): PASS
+
+[LOAD_STRICT] PASS records=30
+[COUNT_IN_LIST] 30 (harus 30): PASS
+[ID_UNIK] 30 unik: PASS
+[STATUS] VALID=30 
+[MISSING/DATA_INCOMPLETE] 0 (harus 0 untuk dataset utama): PASS
+[INVALID] 0 (harus 0): PASS
+[OUT_OF_RANGE] 0 (harus 0): PASS
+[UNKNOWN_CATEGORY_STORED] 0 (harus 0): PASS
+
+[FREKUENSI_JENIS_SAMPAH]
+  ANORGANIK_DAUR_ULANG: 8
+  B3: 5
+  ORGANIK: 9
+  RESIDU: 8
+[FREKUENSI_KARAKTERISTIK]
+  BERBAHAYA: 5
+  DAPAT_DIDAUR_ULANG: 6
+  MUDAH_TERURAI: 8
+  RESIDU: 11
+
+[STATISTIK_DESKRIPTIF]
+- Kontaminasi (n=30, %): min=0.00, max=100.00, mean=36.48, median=31.80
+- Tingkat bahaya (n=30, level 0-4): min=0.00, max=4.00, mean=1.30, median=1.00
+- Potensi daur ulang (n=30, %): min=0.00, max=100.00, mean=44.90, median=54.38
+- Volume sampah (n=30, kg/hari): min=1.00, max=500.00, mean=101.65, median=68.44
+
+[SCORING_BASELINE]
+  valid=30 m1_calculated=30 m2_calculated=30 final_calculated=30 failed=0
+  M1 range kontaminasi: min=0.00 max=100.00 rangeAvailable=yes
+  M2 range potensi: min=0.00 max=100.00 rangeAvailable=yes
+  M2 range volume: min=1.00 max=500.00
+
+[RINGKASAN_SKOR_BASELINE] (hanya record VALID terskor, n=30)
+- Skor jenis (M1) (n=30, 0-100): min=0.00, max=100.00, mean=56.67, median=75.00
+- Skor kontaminasi COST (M1) (n=30, 0-100): min=0.00, max=100.00, mean=63.52, median=68.19
+- Skor karakteristik (M1) (n=30, 0-100): min=0.00, max=100.00, mean=53.67, median=30.00
+- M1 (n=30, 0-100): min=9.00, max=100.00, mean=58.12, median=73.79
+- Skor bahaya ordinal (M2) (n=30, 0-100): min=0.00, max=100.00, mean=32.50, median=25.00
+- Skor potensi BENEFIT (M2) (n=30, 0-100): min=0.00, max=100.00, mean=44.90, median=54.38
+- Skor volume URGENCY (M2) (n=30, 0-100): min=0.00, max=100.00, mean=20.17, median=13.51
+- M2 (n=30, 0-100): min=12.03, max=47.27, mean=33.76, median=35.22
+- Skor akhir S (n=30, 0-100): min=20.86, max=67.60, mean=45.94, median=52.28
+
+[KONSISTENSI_TURUNAN] M1/M2/S cocok formula: PASS (inkonsistensi=0)
+
+[CEK_NORMALISASI_DAN_BATAS]
+  COST contoh (min=0,max=100,nilai=0): 100.00 (harus 100.00)
+  COST contoh (min=0,max=100,nilai=100): 0.00 (harus 0.00)
+  COST max==min (nilai=5,min=5,max=5): 50.00 (harus 50.00)
+  BENEFIT contoh (min=0,max=100,nilai=0): 0.00 (harus 0.00)
+  BENEFIT contoh (min=0,max=100,nilai=100): 100.00 (harus 100.00)
+  BENEFIT max==min (nilai=5,min=5,max=5): 50.00 (harus 50.00)
+  Hasil max==min aman (tanpa pembagian nol): PASS
+
+[CEK_OUTLIER_UNIT]
+  Rentang kontaminasi dalam [0,100]: PASS
+  Rentang potensi dalam [0,100]: PASS
+  Rentang volume dalam (0,500]: PASS
+  Rentang bahaya integer 0-4: PASS
+  Volume IQR (Q1=35.87, Q3=130.78, IQR=94.91, fence=[-106.49,273.15]): outlier=3
+  Catatan: outlier IQR diperiksa sebagai kewajaran statistik data sintetis, bukan kesalahan otomatis.
+
+[HUBUNGAN_VARIABEL_SINTETIS] (deskriptif, bukan bukti empiris/kausal)
+  Rata-rata per jenis (kontaminasi%, bahaya, potensi%, volume kg/hari):
+    ANORGANIK_DAUR_ULANG (n=8): kont=11.88 bahaya=0.38 potensi=85.41 volume=94.25
+    B3 (n=5): kont=48.91 bahaya=3.80 potensi=4.82 volume=18.15
+    ORGANIK (n=9): kont=24.67 bahaya=0.44 potensi=65.79 volume=150.24
+    RESIDU (n=8): kont=66.59 bahaya=1.62 potensi=5.92 volume=106.58
+  Korelasi Pearson kontaminasi vs potensi daur ulang: -0.87 (deskriptif sintetis)
+
+[SENSITIVITAS_BOBOT_WHAT_IF] (baseline tidak diubah)
+  Baseline: M1=Jenis50/Kont30/Kar20, M2=Bahaya40/Potensi35/Volume25, Final=M1 50/M2 50
+  Top 5 baseline: K03-002(S=67.60) K03-019(S=66.23) K03-015(S=66.06) K03-014(S=65.40) K03-017(S=64.24) 
+  WHAT-IF A: Final M1 60 / M2 40
+    Top 5: K03-002(S=74.08) K03-014(S=71.48) K03-015(S=71.36) K03-019(S=71.11) K03-010(S=69.64) 
+    Peringkat berubah: 22/30; pergeseran maks: 4 (ID K03-004)
+    Posisi baseline Top3 pada skenario: K03-002->#1 K03-019->#4 K03-015->#3 
+  WHAT-IF B: Final M1 40 / M2 60
+    Top 5: K03-019(S=61.35) K03-002(S=61.12) K03-015(S=60.76) K03-011(S=60.65) K03-017(S=59.43) 
+    Peringkat berubah: 16/30; pergeseran maks: 3 (ID K03-010)
+    Posisi baseline Top3 pada skenario: K03-002->#2 K03-019->#1 K03-015->#3 
+  WHAT-IF C: M1 kontaminasi lebih ditekankan (40/40/20)
+    Top 5: K03-002(S=67.60) K03-015(S=64.82) K03-011(S=64.78) K03-014(S=64.70) K03-019(S=64.67) 
+    Peringkat berubah: 20/30; pergeseran maks: 6 (ID K03-003)
+    Posisi baseline Top3 pada skenario: K03-002->#1 K03-019->#5 K03-015->#2 
+  WHAT-IF D: M2 bahaya lebih ditekankan (60/20/20)
+    Top 5: K03-015(S=63.49) K03-019(S=62.67) K03-010(S=61.57) K03-017(S=60.81) K03-002(S=60.08) 
+    Peringkat berubah: 19/30; pergeseran maks: 5 (ID K03-003)
+    Posisi baseline Top3 pada skenario: K03-002->#5 K03-019->#2 K03-015->#1 
+
+[KETERBATASAN]
+  - Data sintetis/fiktif (seed 42); bukan bukti empiris, kausal, keselamatan, atau kebijakan.
+  - 30 record kecil; statistik deskriptif tidak digeneralisasi.
+  - Normalisasi min-max tergantung dataset/skenario; skor tidak dibandingkan lintas dataset.
+  - Sensitivitas adalah WHAT-IF terpisah; bobot baseline resmi tidak diubah.
+  - Label B3/berbahaya hanya simulasi administratif, bukan instruksi penanganan berbahaya.
+
+=== SELESAI ===
+EXIT=0

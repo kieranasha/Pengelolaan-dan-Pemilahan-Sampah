@@ -1,0 +1,8 @@
+# Stage 12 final clean build (final source)
+$ make clean && make build
+rm -f app test_linked_list test_linked_list_asan \
+	test_algorithms test_algorithms_asan test_m1 test_m1_asan \
+	test_m2 test_m2_asan test_scoring test_scoring_asan \
+	test_stack_csv test_stack_csv_asan
+g++ -std=c++17 -Wall -Wextra -pedantic -Isrc src/main.cpp src/model.cpp src/validation.cpp src/linked_list.cpp src/csv_loader.cpp src/activity_stack.cpp src/algorithms.cpp src/ranking.cpp src/m1.cpp src/m2.cpp src/scoring.cpp -o app
+EXIT=0

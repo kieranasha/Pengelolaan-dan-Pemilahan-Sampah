@@ -1,0 +1,1 @@
+g++ -std=c++17 -Wall -Wextra -pedantic -Isrc src/main.cpp src/model.cpp src/validation.cpp src/linked_list.cpp src/csv_loader.cpp src/activity_stack.cpp src/algorithms.cpp src/ranking.cpp src/m1.cpp src/m2.cpp src/scoring.cpp -o app

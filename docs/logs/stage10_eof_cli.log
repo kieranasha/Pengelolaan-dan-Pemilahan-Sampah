@@ -1,0 +1,41 @@
+Dataset dimuat: 30 record.
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 09 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (Stack LIFO)
+10. Muat CSV transactional
+11. Simpan dataset CSV
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+14. Undo aktivitas terakhir (LIFO)
+0. Keluar
+Pilih menu: ID: 
+Input berakhir.
+
+=== K03 Pengelolaan dan Pemilahan Sampah - Tahap 09 ===
+1. Tampilkan semua record
+2. Tambah record
+3. Ubah record
+4. Hapus record
+5. Hitung semua skor (M1 + M2 + S)
+6. Tampilkan ranking final + Call Stack trace
+7. Cari record berdasarkan ID (Linear Search)
+8. Cari record berdasarkan jenis sampah (Linear Search)
+9. Riwayat aktivitas (Stack LIFO)
+10. Muat CSV transactional
+11. Simpan dataset CSV
+12. Jumlah record
+13. Tampilkan peta pointer (debug)
+14. Undo aktivitas terakhir (LIFO)
+0. Keluar
+Pilih menu: 
+Keluar.
+
+[EXITCODE]0
