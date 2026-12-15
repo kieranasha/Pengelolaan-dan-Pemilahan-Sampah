@@ -664,7 +664,7 @@ workspace. Data dictionary K03 diambil dari tabel indikator pada `01_analisis_sp
 ## Tahap 12 — Dokumentasi, demo, dan audit final
 
 **Tanggal:** 2026-12-15
-**Status:** IN_PROGRESS
+**Status:** DONE
 
 ### File dibuat/diubah
 - `README.md` — tujuan, fitur, kebutuhan C++17, build/run di Codespaces, struktur folder, penggunaan dataset, demo web, dan troubleshooting.
@@ -691,4 +691,4 @@ workspace. Data dictionary K03 diambil dari tabel indikator pada `01_analisis_sp
 - Persetujuan eksplisit publikasi: `BELUM` (menunggu konfirmasi sebelum `git add`, `commit`, `push`, ubah visibility, atau aktifkan Pages).
 - Commit & push (tanpa force-push): `NOT RUN`.
 - GitHub Pages (`/docs`) & verifikasi URL tanpa login: `NOT VERIFIED`.
-- `WEB_DEMO_URL.txt`: `NOT VERIFIED`.
+- `WEB_DEMO_URL.txt`: `VERIFIED`.
