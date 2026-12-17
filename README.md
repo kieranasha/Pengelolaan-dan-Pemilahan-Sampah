@@ -137,3 +137,6 @@ python3 -m http.server 8000
 - Tidak ada data pribadi/nyata.
 - Tidak ada token/password/API key/secret yang disimpan di repo.
 - Jangan commit file sensitif; audit sebelum publish.
+
+Rama Aluzia Angkasa (2609020046)
+Kirana Shafa Nabila (26090620047)
